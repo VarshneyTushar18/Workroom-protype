@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workroom HRMS – Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--pn:#fff;--ink:#14202b;--mu:#5d6b78;--ln:#d9dfe5;--ac:#1d4ed8;--acs:#e3ebff;--P:#17803f;--HD:#a86b00;--AB:#c0392b;--INC:#c4501c;--WO:#7b8794;--H:#6b4fc4;--L:#1f6fb8;--WFH:#0b7f93;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141a;--pn:#17202a;--ink:#e8edf2;--mu:#98a6b3;--ln:#2a3541;--ac:#7aa2ff;--acs:#1b2a4d;--P:#4cc27f;--HD:#e3b341;--AB:#ef7777;--INC:#f0914f;--WO:#8794a1;--H:#a28ae6;--L:#6aa8ec;--WFH:#4cc3d6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141a;--pn:#17202a;--ink:#e8edf2;--mu:#98a6b3;--ln:#2a3541;--ac:#7aa2ff;--acs:#1b2a4d;--P:#4cc27f;--HD:#e3b341;--AB:#ef7777;--INC:#f0914f;--WO:#8794a1;--H:#a28ae6;--L:#6aa8ec;--WFH:#4cc3d6;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:var(--pn);border-right:1px solid var(--ln);padding:14px 10px}
+aside h1{font-size:15px;margin:2px 8px 12px;letter-spacing:-.01em}
+aside small{color:var(--mu);display:block;margin:12px 8px 4px}
+.nv{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--ink);padding:7px 8px;border-radius:6px;font:inherit;cursor:pointer;text-align:left}
+.nv:hover{background:var(--bg)}.nv.on{background:var(--acs);color:var(--ac);font-weight:600}.nv.lk{color:var(--mu)}
+main{padding:18px 22px;min-width:0}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.top .sp{flex:1}
+select,input,textarea,button.b{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:6px 9px}
+button.b{cursor:pointer}button.b.pr{background:var(--ac);border-color:var(--ac);color:#fff}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}h3{font-size:14px;margin:0 0 8px}
+.mu{color:var(--mu)}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+.kpi{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.kpi b{font-size:24px;display:block}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.s-P{--c:var(--P)}.s-HD{--c:var(--HD)}.s-AB{--c:var(--AB)}.s-INC{--c:var(--INC)}.s-WO{--c:var(--WO)}.s-H{--c:var(--H)}.s-L{--c:var(--L)}.s-WFH{--c:var(--WFH)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .hd{color:var(--mu);font-size:12px;text-align:center}
+.day{min-height:64px;border:1px solid var(--ln);border-radius:6px;padding:4px 6px;background:var(--pn);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.day.sel{outline:2px solid var(--ac)}.day.e{border:0;background:none;cursor:default}
+.day .n{font-size:12px;color:var(--mu)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mu);font-weight:500}
+.tl{position:relative;height:46px;background:var(--bg);border-radius:6px;margin:10px 0 4px;overflow:hidden}
+.tl i{position:absolute;top:0;bottom:0;width:2px;background:var(--ac)}.tl u{position:absolute;top:0;height:100%;width:1px;background:var(--mu);text-decoration:none}
+.tl span{position:absolute;bottom:2px;font-size:10px;color:var(--mu);transform:translateX(-50%)}
+.tr li{margin:3px 0}.tr{padding-left:18px;margin:6px 0}
+pre{background:var(--bg);padding:10px;border-radius:6px;overflow:auto;font-size:12px;margin:6px 0}
+.ok{color:var(--P)}.bad{color:var(--AB)}
+.tw{overflow-x:auto}
+@media(max-width:780px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--ln);display:flex;overflow-x:auto;gap:4px;align-items:center}aside small,aside h1{display:none}.nv{width:auto;white-space:nowrap;gap:6px}main{padding:12px}}
+[hidden]{display:none!important}
+.pub{max-width:1060px;margin:0 auto;padding:0 20px 40px}
+.pn{display:flex;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}.pn>b{font-size:16px;margin-right:10px}.pn .sp{flex:1}
+button.l{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;padding:6px}.pn button.l{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;padding:34px 0}
+.hero h1{font-size:42px;line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+.fes{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:26px 0}.fe{border-left:3px solid var(--ac);padding-left:12px}.fe b{display:block;margin-bottom:4px}
+.lg{padding:10px 18px!important;font-weight:600}
+.pc ul{padding-left:18px;margin:8px 0 14px;min-height:130px}.pc.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.fm{max-width:440px;margin:26px auto}.fm label{display:block;margin:10px 0 3px;color:var(--mu)}.fm input:not([type=checkbox]):not([type=radio]),.fm select{width:100%}
+.er{color:var(--AB);min-height:20px;margin:6px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.stp{display:flex;gap:6px;margin:10px 0 16px}.stp i{flex:1;height:4px;border-radius:2px;background:var(--ln)}.stp i.d{background:var(--ac)}
+details{border-bottom:1px solid var(--ln);padding:8px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero h1{font-size:30px}}
+/* ===== Premium theme ===== */
+:root{--bg:#f4f6fb;--pn:#fff;--ink:#0b1328;--mu:#5a6579;--ln:#e2e6ef;--ac:#2f5bff;--acs:#eaf0ff;--hero:#0a1226;--sh:0 1px 2px rgba(10,18,38,.05),0 14px 34px -14px rgba(10,18,38,.22);--P:#0f8a5f;--HD:#b7791f;--AB:#d1434b;--INC:#d2691e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070c1a;--pn:#0f1629;--ink:#e8ecf6;--mu:#93a0b8;--ln:#212b45;--ac:#7c9bff;--acs:#16214a;--hero:#050914;--sh:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--bg:#070c1a;--pn:#0f1629;--ink:#e8ecf6;--mu:#93a0b8;--ln:#212b45;--ac:#7c9bff;--acs:#16214a;--hero:#050914;--sh:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7)}
+html,body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+h1,h2,h3,.kpi b,.pn>b,aside h1{font-family:Sora,"DM Sans",system-ui,sans-serif}
+h2{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.15}h3{font-size:14px;font-weight:600}
+.pn>b::before,aside h1::before{content:"";display:inline-block;width:22px;height:22px;border-radius:7px;margin-right:9px;vertical-align:-5px;background:conic-gradient(from 210deg,#2f5bff,#18c8a3,#2f5bff)}
+.card,.kpi{border-radius:14px;box-shadow:var(--sh);padding:18px}.kpi{padding:14px 16px}.kpi b{font-size:30px;font-weight:600;letter-spacing:-.03em}
+button.b{border-radius:10px;padding:8px 15px;font-weight:600;transition:transform .15s,box-shadow .15s}button.b:hover{transform:translateY(-1px)}
+button.b.pr{background:linear-gradient(180deg,#4d78ff,#2f5bff);border-color:#2f5bff;color:#fff;box-shadow:0 8px 18px -8px rgba(47,91,255,.8),inset 0 1px 0 rgba(255,255,255,.28)}
+select,input,textarea{border-radius:9px;padding:8px 11px}
+aside{background:var(--hero);color:#aab4cc;border-right:0;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px}
+aside h1{color:#fff;font-size:16px;margin:0 8px 16px}aside small{color:#6f7da0;margin:14px 8px 6px}
+.nv{color:#aab4cc;border-radius:10px;padding:9px 10px}.nv:hover{background:rgba(255,255,255,.06)}.nv.on{background:rgba(124,155,255,.16);color:#fff;box-shadow:inset 2px 0 0 #7c9bff}.nv.lk{color:#5f6c8c}
+main{padding:26px 32px}
+table th{font-size:12px;font-weight:600;color:var(--mu)}td,th{padding:10px 10px}tr:hover td{background:color-mix(in srgb,var(--ac) 4%,transparent)}
+.day{border-radius:10px;min-height:70px;transition:box-shadow .15s}.day:hover{box-shadow:var(--sh)}
+.chip{font-weight:600}
+#fl{background:radial-gradient(900px 320px at 50% -120px,color-mix(in srgb,var(--ac) 16%,transparent),transparent)}
+.fm{border-radius:18px;box-shadow:var(--sh);padding:28px}
+.pc{border-radius:18px;padding:22px}.pc.on{background:linear-gradient(160deg,#142048,#0a1226);color:#e9edf7;border-color:#2f5bff;box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}.pc.on .mu{color:#9aa8c4}.pc.on h3{color:#fff}
+.hb{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 440px at 82% -10%,rgba(47,91,255,.42),transparent 62%),radial-gradient(520px 280px at 0 10%,rgba(24,200,163,.14),transparent 60%),var(--hero)}
+.hb::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 72% 30%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 72% 30%,#000,transparent 72%)}
+.hb .pub{position:relative;padding-bottom:0}.hb .pn>b,.hb .pn button.l{color:#fff}.hb .mu{color:#9db0d4}
+.hb button.b:not(.pr){background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.2)}
+.hb .hero{padding:54px 0 96px;gap:56px}.hb .hero h1{font-weight:700;font-size:54px;line-height:1.04;letter-spacing:-.04em;margin:0 0 18px}
+.mw{position:relative;background:var(--pn);color:var(--ink);border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 90px -24px rgba(0,0,0,.7);transform:perspective(1500px) rotateY(-7deg) rotateX(2deg);padding:14px 16px 18px}
+.mw .dots{display:flex;gap:6px;margin-bottom:12px}.mw .dots i{width:9px;height:9px;border-radius:50%;background:var(--ln)}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.mc{display:grid;place-items:center;height:34px;border-radius:8px;font-size:11px;color:var(--mu);background:var(--bg);font-style:normal}.mc.k{color:var(--c);font-weight:600;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.fc{position:absolute;left:-34px;bottom:-30px;width:270px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);padding:14px 16px}.fc ol{font-size:12.5px}
+.stt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:-44px 0 10px;position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh)}.stt div{padding:18px 22px;border-right:1px solid var(--ln)}.stt div:last-child{border:0}.stt b{display:block;font:600 24px Sora,sans-serif;letter-spacing:-.03em}
+.fes{gap:40px;margin:56px 0}.fe{border-left:0;padding:0}.fe b{font:600 19px/1.25 Sora,sans-serif;letter-spacing:-.02em;margin-bottom:8px}.fe::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2f5bff,#18c8a3);margin-bottom:14px}
+.band{border-radius:22px;padding:48px 28px;text-align:center;color:#fff;background:radial-gradient(600px 240px at 80% 0,rgba(47,91,255,.5),transparent 70%),var(--hero)}.band h2{color:#fff;font-size:32px}
+.ftr{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 0;color:var(--mu)}
+@media(max-width:780px){aside{position:static;height:auto;padding:8px}.hb .hero h1{font-size:34px}.hb .hero{padding:28px 0 70px}.mw{transform:none}.fc{left:8px}main{padding:14px}}
+</style>
+</head>
+<body>
+<div id="fl"></div><div class="app" id="ap" hidden><aside id="nav"></aside><main id="mn"></main></div>
+<script>
+const PL=["Starter","Professional","Enterprise"];
+const TEN=[{n:"Tech2Globe (tenant 0)",p:2,e:142},{n:"Nimbus Logistics",p:1,e:86},{n:"Kaveri Textiles",p:0,e:54}];
+const MOD=[
+{id:"dashboard",nm:"Dashboard",min:0,core:1},
+{id:"attendance",nm:"Attendance",min:0,ctx:"Attendance",ent:"raw_punches, attendance_days",dep:["org","engine"],pri:"P0",src:"timesheets, Biometric"},
+{id:"engine",nm:"Engine lab",min:0,core:1},
+{id:"leave",nm:"Leave",min:0,ctx:"Leave",ent:"leave_types, leave_ledger, leave_requests",dep:["org","approvals","holiday"],pri:"P0",src:"timesheets"},
+{id:"approvals",nm:"Approvals",min:0,core:1},
+{id:"billing",nm:"Billing",min:0,core:1},
+{id:"biometric",nm:"Biometric ingest",min:0,ctx:"Biometric Ingest",ent:"devices, ingest_batches, unmapped queue",dep:["org"],pri:"P0",src:"Biometric, Biometric_sync, bridge.py"},
+{id:"shifts",nm:"Shifts & roster",min:1,ctx:"Shifts & Roster",ent:"shift_templates, roster_entries",dep:["org"],pri:"P0 fixed / P1 rosters",src:"tblwork_shift*, tblshift_type"},
+{id:"records",nm:"HR records",min:1,ctx:"HR Records",ent:"employee_profile, documents, contracts",dep:["org","storage"],pri:"P1",src:"hr_profile"},
+{id:"recruit",nm:"Recruitment",min:1,ctx:"Recruitment",ent:"campaigns, candidates, interviews",dep:["org","records"],pri:"P2",src:"recruitment"},
+{id:"perf",nm:"Performance",min:2,ctx:"Performance",ent:"kra_sets, evaluation_cycles, goals",dep:["org","approvals","scheduler"],pri:"P2",src:"PEDMA, KRA, goals"},
+{id:"snap",nm:"Snapshot",addon:1,ctx:"Snapshot / Monitoring",ent:"consents, agent_enrolments, snapshot_objects",dep:["org","storage","attendance"],pri:"P2 after legal review",src:"Emt, Emtapi, snapshot-client"},
+{id:"assets",nm:"Assets",addon:1,ctx:"Assets",ent:"assets, allocations",dep:["org","offboarding"],pri:"P3",src:"assets"}];
+const S={t:0,v:"dashboard",addons:{snap:false,assets:false},sel:null,over:{},
+led:[["CL","Opening 2026",12],["SL","Opening 2026",8],["EL","Accrual Jan–Nov",15],["CL","Approved 03–04 Sep",-2],["EL","Approved 12 Oct",-1]],
+req:[{id:1,ty:"reg",who:"Asha Rao",d:12,txt:"Regularise 12 Nov – forgot lunch punch-out",st:"pending"}],
+unm:[],devs:[["Gurugram HQ – gate","Online","2 min ago"],["Gurugram HQ – floor 3","Online","1 min ago"],["Noida annex","Offline","3 h ago"]],last:null};
+const $=id=>document.getElementById(id);
+let av=m=>m.addon?S.addons[m.id]:S.t>=0&&TEN[S.t].p>=m.min;
+const hm=x=>Math.floor(x/60)+"h "+String(x%60).padStart(2,"0")+"m";
+const f=x=>{const d=x>=1440;x%=1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")+(d?" (+1)":"")};
+const pt=s=>{const m=s.trim().match(/^(\d{1,2}):(\d{2})(\+1)?$/);return m?(+m[1]*60+ +m[2]+(m[3]?1440:0)):null};
+const SH={day:{nm:"General 09:30–18:30",s:570,e:1110},night:{nm:"Night 18:30–03:30",s:1110,e:1650}};
+function run(sh,mode,arr,o){o=o||{};const t=[],ws=sh.s-120,we=sh.s+780,all=arr.slice().sort((a,b)=>a-b);
+all.filter(x=>x<ws||x>=we).forEach(x=>t.push("Ignored "+f(x)+": outside this shift’s window "+f(ws)+"–"+f(we)));
+const p=all.filter(x=>x>=ws&&x<we);t.push("Shift instance starting "+f(sh.s)+" owns "+p.length+" punch(es)");
+let st=null,w=0;
+if(!p.length){st=o.wfh?"WFH":"AB";t.push(o.wfh?"No punches, WFH day flagged → WFH":"No punches in window → AB")}
+else if(mode==="span"){if(p.length<2){st="INC";t.push("Span rule needs two punches, found one → INC")}else{w=p[p.length-1]-p[0];t.push("First–last span "+f(p[0])+" → "+f(p[p.length-1])+" = "+hm(w))}}
+else{for(let i=0;i+1<p.length;i+=2){w+=p[i+1]-p[i];t.push("Pair "+f(p[i])+" → "+f(p[i+1])+" = "+hm(p[i+1]-p[i]))}
+if(p.length%2){st="INC";t.push("Odd punch count: "+f(p[p.length-1])+" has no matching OUT → INC")}}
+if(!st){st=w>=480?"P":w>=240?"HD":"AB";t.push("Worked "+hm(w)+" vs thresholds full ≥ 8h, half ≥ 4h → "+st)}
+if(p.length&&p[0]>sh.s+15)t.push("Note: late arrival, first IN "+f(p[0])+" is after 15 min grace");
+if(o.reg==="approved"){t.push("Regularisation approved → overrides computed "+st+" with P");st="P"}
+else if(o.reg==="pending")t.push("Regularisation pending → calendar unchanged until decision");
+else if(o.reg==="rejected")t.push("Regularisation rejected → computed status stands");
+return{st,w,t,p,ws,we,sh}}
+const PRE=[
+["Day shift, split lunch","day","paired","09:28, 13:02, 13:45, 18:35","P"],
+["Short day","day","paired","09:35, 14:10","HD"],
+["Odd punches (trailing IN)","day","paired","09:40, 10:50, 13:00","INC"],
+["Night shift crossing midnight","night","span","18:28, 03:34+1","P"],
+["Night: trailing IN after midnight, paired","night","paired","18:28, 22:00, 22:30, 02:15+1","INC"],
+["Same punches, first–last span staff","night","span","18:28, 22:00, 22:30, 02:15+1","P"],
+["Stray early punch ignored","day","paired","06:05, 09:31, 18:40","P"]];
+const PAT=[["09:28","13:02","13:45","18:35"],["09:40","18:10"],["09:35","14:10"],["09:40","10:50","13:00"],["09:31","18:40"],[]];
+const SEQ=[0,1,0,4,0,2,0,1,3,0,4,0,5];
+const dow=d=>(d-1)%7;
+function dayInfo(d){const w=dow(d);
+if(d===9)return{st:"H",tx:"Company holiday"};
+if(d===19||d===20)return{st:"L",tx:"Casual leave (approved)"};
+if(w===0)return{st:"WO",tx:"Weekly off (Sunday)"};
+if(w===6&&(d===14||d===28))return{st:"WO",tx:"Weekly off (2nd/4th Saturday)"};
+if(d>27)return{st:"",tx:""};
+const pi=w===6?4:SEQ[(d*5+3)%SEQ.length],pn=PAT[pi].map(pt);
+const r=run(SH.day,"paired",pn,{reg:S.over[d]?"approved":"none"});return{st:r.st,tx:"",r,raw:PAT[pi]}}
+const LK=(id)=>{const m=MOD.find(x=>x.id===id);return m&&!av(m)};
+function nav(){let h="<h1>Workroom HRMS</h1><small>"+TEN[S.t].n+"</small>";
+MOD.forEach(m=>{const l=!av(m);h+=`<button class="nv ${S.v===m.id?"on":""} ${l?"lk":""}" onclick="go('${m.id}')"><span>${m.nm}</span><span>${l?"🔒":""}</span></button>`});$("nav").innerHTML=h}
+function go(v){S.v=v;location.hash=v;draw()}
+function hdr(){return `<div class="top"><select onchange="S.t=+this.value;draw()" aria-label="Tenant">${TEN.map((t,i)=>`<option value="${i}" ${i===S.t?"selected":""}>${t.n}</option>`).join("")}</select><span class="chip" style="--c:var(--ac)">${PL[TEN[S.t].p]} plan</span><span class="mu">${TEN[S.t].e} employees · Asia/Kolkata</span><span class="sp"></span>${F.trial&&F.acct&&F.acct.t===S.t?'<span class="chip s-HD">Trial · 14 days left</span>':""}<button class="b" onclick="theme()">Theme</button><button class="b" onclick="out()">Log out</button></div>`}
+function theme(){const r=document.documentElement,d=getComputedStyle(r).colorScheme==="dark";r.setAttribute("data-theme",d?"light":"dark");try{localStorage.setItem("wr-theme",d?"light":"dark")}catch(e){}}
+function pending(){return S.req.filter(r=>r.st==="pending").length}
+const V={
+dashboard(){const inc=[...Array(27)].map((_,i)=>dayInfo(i+1)).filter(x=>x.st==="INC").length;
+return `<h2>Dashboard</h2><p class="mu">Tenant-scoped view. Modules appear only when the plan or add-on allows them.</p>
+<div class="kpis"><div class="kpi"><b>${Math.round(TEN[S.t].e*.86)}</b>Present today</div><div class="kpi"><b>${Math.round(TEN[S.t].e*.07)}</b>On leave</div><div class="kpi"><b>${inc}</b>INC days to review (Nov)</div><div class="kpi"><b>${pending()}</b>Pending approvals</div><div class="kpi"><b>${S.unm.length}</b>Unmapped punches</div></div>
+<div class="card"><h3>Entitlements for ${TEN[S.t].n}</h3><div class="tw"><table><tr><th>Module</th><th>Bounded context</th><th>Priority</th><th>Access</th></tr>${MOD.filter(m=>m.ctx).map(m=>`<tr><td>${m.nm}</td><td>${m.ctx}</td><td>${m.pri}</td><td>${av(m)?'<span class="ok">Enabled</span>':m.addon?"Add-on":"Needs "+PL[m.min]}</td></tr>`).join("")}</table></div></div>`},
+attendance(){const sel=S.sel,x=sel?dayInfo(sel):null;let c='<div class="cal">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="hd">${d}</div>`).join("");
+for(let d=1;d<=30;d++){const i=dayInfo(d);c+=`<button class="day ${sel===d?"sel":""}" onclick="S.sel=${d};draw()"><span class="n">${d}</span><br>${i.st?`<span class="chip s-${i.st}">${i.st}</span>`:""}</button>`}
+c+="</div>";
+const side=x&&x.st?`<h3>${sel} Nov 2026 <span class="chip s-${x.st}">${x.st}</span></h3>${x.r?`<p class="mu">Punches: ${x.raw.join(", ")||"none"}${S.over[sel]?" · regularised":""}</p><b>Why this status</b><ol class="tr">${x.r.t.map(t=>`<li>${t}</li>`).join("")}</ol>`:`<p>${x.tx}</p>`}`:`<p class="mu">Select a day to see punches and the engine’s explanation. This is the “why is this day INC?” trace.</p>`;
+return `<h2>My attendance – November 2026</h2><p class="mu">Asha Rao · General shift · derived from immutable punches by the Attendance Engine.</p><div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(260px,1fr)"><div class="card">${c}<p class="mu">P present · HD half day · AB absent · INC incomplete · WO weekly off · H holiday · L leave</p></div><div class="card">${side}</div></div>`},
+engine(){const E=S.eng=S.eng||{sh:"day",mode:"paired",txt:PRE[0][3],reg:"none",wfh:false};
+const arr=E.txt.split(",").map(pt).filter(x=>x!==null),r=run(SH[E.sh],E.mode,arr,{reg:E.reg,wfh:E.wfh}),sp=r.we-r.ws,pos=x=>((x-r.ws)/sp*100).toFixed(1);
+const tl=`<div class="tl"><u style="left:${pos(r.sh.s)}%"></u><u style="left:${pos(r.sh.e)}%"></u>${arr.filter(x=>x>=r.ws&&x<r.we).map(x=>`<i style="left:${pos(x)}%"></i><span style="left:${pos(x)}%">${f(x).replace(" (+1)","+1")}</span>`).join("")}</div><div class="mu" style="display:flex;justify-content:space-between"><span>${f(r.ws)}</span><span>grey lines = shift start/end</span><span>${f(r.we)}</span></div>`;
+const gold=PRE.map(p=>{const q=run(SH[p[1]],p[2],p[3].split(",").map(pt),{});return `<tr><td>${p[0]}</td><td>${p[4]}</td><td>${q.st}</td><td class="${q.st===p[4]?"ok":"bad"}">${q.st===p[4]?"pass":"FAIL"}</td></tr>`}).join("");
+return `<h2>Attendance Engine lab</h2><p class="mu">A pure function: policy + shift + punches → status and explanation. Edit the punches; the result recomputes. Use “+1” for next-day times.</p>
+<div class="grid"><div class="card"><h3>Inputs</h3><p><select onchange="pre(this.value)"><option>Load a sample…</option>${PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select></p>
+<p>Shift<br><select onchange="S.eng.sh=this.value;draw()">${Object.entries(SH).map(([k,v])=>`<option value="${k}" ${E.sh===k?"selected":""}>${v.nm}</option>`).join("")}</select></p>
+<p>Policy mode<br><select onchange="S.eng.mode=this.value;draw()"><option value="paired" ${E.mode==="paired"?"selected":""}>Paired punches</option><option value="span" ${E.mode==="span"?"selected":""}>First–last span</option></select></p>
+<p>Regularisation<br><select onchange="S.eng.reg=this.value;draw()">${["none","pending","rejected","approved"].map(v=>`<option ${E.reg===v?"selected":""}>${v}</option>`).join("")}</select> <label><input type="checkbox" ${E.wfh?"checked":""} onchange="S.eng.wfh=this.checked;draw()"> WFH day</label></p>
+<p>Punches<br><textarea style="width:100%" rows="3" oninput="S.eng.txt=this.value;clearTimeout(S.tm);S.tm=setTimeout(draw,400)">${E.txt}</textarea></p></div>
+<div class="card"><h3>Result <span class="chip s-${r.st}">${r.st}</span> <span class="mu">worked ${hm(r.w)}</span></h3>${tl}<b>Trace</b><ol class="tr">${r.t.map(t=>`<li>${t}</li>`).join("")}</ol></div></div>
+<div class="card"><h3>Golden suite (demo)</h3><p class="mu">In production, each row is a real anonymised day from Workroom and runs as a required merge gate.</p><div class="tw"><table><tr><th>Case</th><th>Expected</th><th>Engine</th><th></th></tr>${gold}</table></div></div>`},
+leave(){const bal={};S.led.forEach(l=>bal[l[0]]=(bal[l[0]]||0)+l[2]);
+return `<h2>Leave</h2><p class="mu">Balances are computed from an append-only ledger.</p><div class="kpis">${Object.entries(bal).map(([k,v])=>`<div class="kpi"><b>${v}</b>${k} balance</div>`).join("")}</div>
+<div class="grid"><div class="card"><h3>Apply for leave</h3><p><select id="lt"><option>CL</option><option>SL</option><option>EL</option></select> <input id="lf" type="number" min="1" value="1" style="width:70px" aria-label="Days"> day(s) from 30 Nov</p><button class="b pr" onclick="applyL()">Submit for approval</button></div>
+<div class="card"><h3>Ledger</h3><div class="tw"><table>${S.led.slice().reverse().map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td class="${l[2]<0?"bad":"ok"}">${l[2]>0?"+":""}${l[2]}</td></tr>`).join("")}</table></div></div></div>`},
+approvals(){const rs=S.req;return `<h2>Approvals</h2><p class="mu">One workflow engine serves leave, regularisation and later modules. Approving a regularisation changes the calendar.</p><div class="card">${rs.length?`<div class="tw"><table><tr><th>Request</th><th>Status</th><th></th></tr>${rs.map(r=>`<tr><td>${r.who}: ${r.txt}</td><td>${r.st}</td><td>${r.st==="pending"?`<button class="b pr" onclick="dec(${r.id},'approved')">Approve</button> <button class="b" onclick="dec(${r.id},'rejected')">Reject</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="mu">Nothing to approve. Requests from leave and attendance appear here.</p>'}</div>`},
+biometric(){return `<h2>Biometric ingest</h2><p class="mu">Bridge agent or device push → ingest service → immutable raw punches. Unknown employee codes wait in a mapping queue.</p>
+<div class="grid"><div class="card"><h3>Devices</h3><table>${S.devs.map(d=>`<tr><td>${d[0]}</td><td class="${d[1]==="Online"?"ok":"bad"}">${d[1]}</td><td class="mu">${d[2]}</td></tr>`).join("")}</table><p><button class="b pr" onclick="sim()">Simulate bridge batch</button></p></div>
+<div class="card"><h3>Unmapped codes</h3>${S.unm.length?S.unm.map(u=>`<p>Device code <b>${u}</b> <select id="m${u}"><option>Asha Rao</option><option>Vikram Shah</option><option>Meera Iyer</option></select> <button class="b" onclick="mapU('${u}')">Map employee</button></p>`).join(""):'<p class="mu">No unmapped codes. Simulate a batch to see one.</p>'}</div></div>
+${S.last?`<div class="card"><h3>POST /v1/ingest/punches</h3><pre>${S.last}</pre><p class="mu">The legacy endpoint /biometric_sync/attendance stays as a shim so deployed bridges keep working.</p></div>`:""}`},
+stub(m){return `<h2>${m.nm}</h2><p class="mu">Placeholder screen. The manifest below shows how this module plugs in.</p><div class="card"><h3>Module manifest</h3><pre>${JSON.stringify({id:m.id,context:m.ctx,depends:m.dep,entities:m.ent.split(", "),migratesFrom:m.src,priority:m.pri,entitlement:m.addon?"add-on":PL[m.min]},null,2)}</pre></div>`},
+lock(m){return `<h2>${m.nm}</h2><div class="card"><h3>${m.addon?"Add-on not enabled":"Not included in the "+PL[TEN[S.t].p]+" plan"}</h3><p class="mu">${m.addon?"This add-on is sold separately"+(m.id==="snap"?" and needs consent records and a data-processing agreement.":"."):"Requires the "+PL[m.min]+" plan."}</p><button class="b pr" onclick="${m.addon?`S.addons.${m.id}=true`:`TEN[S.t].p=${m.min}`};draw()">${m.addon?"Enable add-on (demo)":"Upgrade to "+PL[m.min]+" (demo)"}</button></div>`}};
+function pre(i){if(i==="Load a sample…")return;const p=PRE[+i];S.eng={sh:p[1],mode:p[2],txt:p[3],reg:"none",wfh:false};draw()}
+function applyL(){const t=$("lt").value,n=+$("lf").value||1;S.req.push({id:Date.now(),ty:"leave",who:"Asha Rao",lt:t,n,txt:t+" for "+n+" day(s) from 30 Nov",st:"pending"});go("approvals")}
+function dec(id,s){const r=S.req.find(x=>x.id===id);r.st=s;if(s==="approved"){if(r.ty==="leave")S.led.push([r.lt,"Approved "+r.txt,-r.n]);else S.over[r.d]=1}draw()}
+function sim(){const n=Date.now()%1000;S.unm=S.unm.length?S.unm:["E999"];
+S.last=JSON.stringify({device_id:"gurugram-hq-gate",idempotency_key:"batch-"+n,punches:[{employee_code:"E101",punched_at:"2026-11-27T09:31:04+05:30"},{employee_code:"E102",punched_at:"2026-11-27T09:33:40+05:30"},{employee_code:"E101",punched_at:"2026-11-27T09:31:04+05:30"},{employee_code:"E999",punched_at:"2026-11-27T09:40:12+05:30"}]},null,1)+"\n→ 200 {\"accepted\":2,\"duplicate\":1,\"unmapped\":1}";draw()}
+function mapU(u){S.unm=S.unm.filter(x=>x!==u);draw()}
+function draw(){nav();const m=MOD.find(x=>x.id===S.v)||MOD[0];let b;
+if(!av(m))b=V.lock(m);else if(V[m.id])b=V[m.id]();else b=V.stub(m);
+$("mn").innerHTML=hdr()+b}
+try{const t=localStorage.getItem("wr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+if(MOD.some(m=>m.id===location.hash.slice(1)))S.v=location.hash.slice(1);
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(MOD.some(m=>m.id===h)){S.v=h;draw()}});
+/* ===== SaaS flow: landing → pricing → signup → checkout → onboarding → app ===== */
+const F={view:"landing",bill:"m",emp:100,plan:1,snap:false,mon:10,acct:null,vs:0,tmp:null,inv:[],trial:false,pay:"trial",pm:"upi",gst:"",
+ob:{step:0,loc:"Gurugram HQ",shift:"General 09:30–18:30",sat:true,emps:0,file:"",pair:""},
+accts:[{email:"demo@tech2globe.com",pw:"demo123",company:"Tech2Globe (tenant 0)",name:"Demo Admin",t:0}]};
+const PRICE=[25,50,80],inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"),
+dt=d=>{const x=new Date();x.setDate(x.getDate()+(d||0));return x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})};
+const FT=[["Web and biometric attendance","Leave, holidays, weekly offs","5 core reports and exports","Email support"],
+["Everything in Starter","Shifts, night shifts, rosters","Regularisation approval chains","HR records and org chart","Recruitment lite"],
+["Everything in Professional","Performance: PEDMA, KRA, goals","Advanced approvals, offboarding","Public API and webhooks","SSO (SAML)"]];
+function quote(){const k=F.bill==="y"?.8:1,per=PRICE[F.plan]*k,raw=F.emp*per,base=Math.max(raw,1500),add=F.snap?F.mon*55*k:0,m=base+add,cyc=F.bill==="y"?m*12:m,gst=cyc*.18;return{per,raw,base,add,m,cyc,gst,tot:cyc+gst}}
+const PN=()=>`<div class="pn"><b>Workroom HRMS</b><button class="l" onclick="show('landing')">Product</button><button class="l" onclick="show('pricing')">Pricing</button><span class="sp"></span>${F.acct?`<button class="b pr" onclick="openApp()">Open app</button>`:`<button class="l" onclick="show('login')">Log in</button><button class="b pr" onclick="show('signup')">Start free trial</button>`}<button class="b" onclick="theme()">Theme</button></div>`;
+function pd(){const q=quote();return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${PL.map((n,i)=>{const p=PRICE[i]*(F.bill==="y"?.8:1);return `<div class="card pc ${F.plan===i?"on":""}"><h3>${n}${i===1?' <span class="chip" style="--c:var(--ac)">Most chosen</span>':""}</h3><div style="font-size:28px;font-weight:700">${inr(p)}<span class="mu" style="font-size:13px;font-weight:400"> /employee/month</span></div><p class="mu">${inr(Math.max(F.emp*p,1500))} a month for ${F.emp} people</p><ul>${FT[i].map(x=>`<li>${x}</li>`).join("")}</ul><button class="b ${F.plan===i?"pr":""}" style="width:100%" onclick="pick(${i})">Start free trial</button></div>`}).join("")}</div>
+<div class="card"><label><input type="checkbox" ${F.snap?"checked":""} onchange="F.snap=this.checked;$('pd').innerHTML=pd()"> Add Snapshot monitoring, ₹55 per monitored employee a month</label> ${F.snap?`<input type="number" min="1" max="${F.emp}" value="${F.mon}" style="width:80px" aria-label="Monitored employees" onchange="F.mon=Math.min(F.emp,Math.max(1,+this.value||1));$('pd').innerHTML=pd()"> employees`:""}<p class="mu" style="margin:6px 0 0">Needs employee consent and a data-processing agreement.</p></div>
+<div class="card"><b>Your estimate: ${inr(q.m)} a month</b> for ${PL[F.plan]}${F.snap?" plus Snapshot":""}, before GST. ${F.bill==="y"?`Billed yearly at ${inr(q.cyc)}.`:"Switch to annual to save 20%."}</div>`}
+const FL={
+landing(){return `<div class="pub">${PN()}<div class="hero"><div><h1>Attendance your payroll team can trust.</h1><p class="mu" style="font-size:16px">Biometric punches, night shifts, leave and approvals in one place. Built for Indian teams of 20 to 500 people.</p><p><button class="b pr lg" onclick="show('signup')">Start 14-day free trial</button> <button class="b lg" onclick="show('pricing')">See pricing</button></p><p class="mu">No card needed to start. Data hosted in Mumbai.</p></div><div class="card"><h3>12 Nov · <span class="chip s-INC">INC</span></h3><ol class="tr"><li>Shift instance starting 09:30 owns 3 punches</li><li>Pair 09:40 → 10:50 = 1h 10m</li><li>Odd punch count: 13:00 has no matching OUT</li></ol><p class="mu">Employees and HR see why a day got its status before payroll closes.</p></div></div>
+<div class="fes"><div class="fe"><b>Night shifts that just work</b><span class="mu">A shift starting at 18:30 owns every punch until the next morning, so nothing lands on the wrong day.</span></div><div class="fe"><b>Any biometric device</b><span class="mu">Install the bridge on your office network or push from the device. Unknown employee codes wait in a queue instead of vanishing.</span></div><div class="fe"><b>Approvals your way</b><span class="mu">Leave and regularisation go to the right manager, with delegation when someone is away.</span></div></div>
+<div class="card" style="text-align:center"><h2>Ready to see your own attendance data?</h2><button class="b pr lg" onclick="show('signup')">Start 14-day free trial</button></div><p class="mu">Prototype. Plans and prices are placeholders.</p></div>`},
+pricing(){return `<div class="pub">${PN()}<h2 style="font-size:30px;letter-spacing:-.02em;margin-top:10px">Pricing that grows with your headcount</h2><p class="mu">Per employee, per month, in INR. GST extra. Minimum invoice ₹1,500 a month.</p>
+<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:14px 0"><span><button class="b ${F.bill==="m"?"pr":""}" onclick="F.bill='m';show('pricing')">Monthly</button> <button class="b ${F.bill==="y"?"pr":""}" onclick="F.bill='y';show('pricing')">Annual, save 20%</button></span><label>Employees: <b id="ev">${F.emp}</b> <input type="range" min="10" max="500" value="${F.emp}" oninput="F.emp=+this.value;F.mon=Math.min(F.mon,F.emp);$('ev').textContent=F.emp;$('pd').innerHTML=pd()"></label></div><div id="pd">${pd()}</div>
+<h3 style="margin-top:22px">Questions</h3><details><summary>Do I need a card for the trial?</summary><p class="mu">No. The trial runs 14 days and we send an invoice before it ends.</p></details><details><summary>Which biometric devices work?</summary><p class="mu">Devices that connect to the bridge on your network, or that can push punches to our ingest API.</p></details><details><summary>Can I switch plans later?</summary><p class="mu">Yes. Upgrades apply immediately and downgrades apply at the next billing date.</p></details></div>`},
+signup(){return `<div class="pub">${PN()}<div class="card fm">${F.vs?`<h2>Check your email</h2><p class="mu">We sent a 6-digit code to ${F.tmp.email}. Demo code: 482913</p><label for="cd">Verification code</label><input id="cd" inputmode="numeric" maxlength="6"><div class="er" id="er"></div><button class="b pr lg" onclick="vf()">Verify and continue</button>`:`<h2>Start your 14-day free trial</h2><p class="mu">${PL[F.plan]} plan, ${F.emp} employees. You can change both later.</p><label for="co">Company name</label><input id="co"><label for="nm">Your name</label><input id="nm"><label for="em">Work email</label><input id="em" type="email"><label for="pw">Password (8+ characters)</label><input id="pw" type="password"><div class="er" id="er"></div><button class="b pr lg" onclick="su()">Create account</button><p class="mu">Already have an account? <button class="l" onclick="show('login')">Log in</button></p>`}</div></div>`},
+login(){return `<div class="pub">${PN()}<div class="card fm"><h2>Log in</h2><label for="le">Work email</label><input id="le" type="email"><label for="lp">Password</label><input id="lp" type="password"><div class="er" id="er"></div><button class="b pr lg" onclick="lg()">Log in</button> <button class="b lg" onclick="$('le').value='demo@tech2globe.com';$('lp').value='demo123'">Fill demo account</button><p><button class="l" onclick="$('er').textContent='Single sign-on is available on the Enterprise plan.'">Single sign-on</button> <button class="l" onclick="$('er').textContent='A reset link would be emailed here.'">Forgot password</button></p><p class="mu">New here? <button class="l" onclick="show('signup')">Start a free trial</button></p></div></div>`},
+checkout(){const q=quote(),tr=F.pay==="trial",M=["upi","card","net"];return `<div class="pub">${PN()}<h2 style="margin-top:10px">Review and start</h2><div class="grid"><div class="card"><h3>Order summary</h3><p><button class="b ${F.bill==="m"?"pr":""}" onclick="F.bill='m';show('checkout')">Monthly</button> <button class="b ${F.bill==="y"?"pr":""}" onclick="F.bill='y';show('checkout')">Annual, save 20%</button></p><div class="row"><span>${PL[F.plan]}: ${F.emp} employees × ${inr(q.per)}</span><span>${inr(q.raw)}</span></div>${q.raw<1500?`<div class="row"><span class="mu">Minimum monthly invoice</span><span>${inr(q.base)}</span></div>`:""}${F.snap?`<div class="row"><span>Snapshot: ${F.mon} employees</span><span>${inr(q.add)}</span></div>`:""}<div class="row"><span>${F.bill==="y"?"Billed yearly (12 months)":"Billed monthly"}</span><span>${inr(q.cyc)}</span></div><div class="row"><span>GST 18%</span><span>${inr(q.gst)}</span></div><div class="row"><b>Total per ${F.bill==="y"?"year":"month"}</b><b>${inr(q.tot)}</b></div><label>GSTIN (optional)<br><input value="${F.gst}" onchange="F.gst=this.value"></label>${F.snap?`<p class="mu">Snapshot needs employee consent and a data-processing agreement. We set these up in onboarding.</p>`:""}</div>
+<div class="card"><h3>Payment</h3><label><input type="radio" name="pm" ${tr?"checked":""} onchange="F.pay='trial';show('checkout')"> Start 14-day free trial. Due today ₹0, first invoice ${dt(14)}.</label><br><label><input type="radio" name="pm" ${tr?"":"checked"} onchange="F.pay='now';show('checkout')"> Pay now</label>${tr?`<p class="mu">No payment details needed for the trial.</p>`:`<p>${M.map(m=>`<button class="b ${F.pm===m?"pr":""}" onclick="F.pm='${m}';show('checkout')">${{upi:"UPI",card:"Card",net:"Net banking"}[m]}</button>`).join(" ")}</p>${F.pm==="upi"?'<input id="pf" placeholder="name@bank" aria-label="UPI ID">':F.pm==="card"?'<input id="pf" placeholder="Card number" aria-label="Card number"> <input placeholder="MM/YY" style="width:80px"> <input placeholder="CVV" style="width:70px">':'<select id="pf" aria-label="Bank"><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option></select>'}`}<div class="er" id="er"></div><button class="b pr lg" id="pb" onclick="pay()">${tr?"Start free trial":"Pay "+inr(q.tot)}</button><p class="mu">Payments are simulated in this prototype.</p></div></div></div>`},
+receipt(){const v=F.inv[F.inv.length-1],q=v.q;return `<div class="pub">${PN()}<div class="card fm" style="max-width:520px"><h2>${v.st==="Paid"?"Payment received":"Your trial has started"}</h2><p class="mu">${v.no} · ${v.date}</p><div class="row"><span>${v.plan}, ${v.emp} employees${v.snap?" + Snapshot":""}</span><span>${inr(q.cyc)}</span></div><div class="row"><span>GST 18%</span><span>${inr(q.gst)}</span></div><div class="row"><b>Total</b><b>${inr(q.tot)}</b></div><p><span class="chip s-${v.st==="Paid"?"P":"HD"}">${v.st==="Paid"?"Paid":"Due "+dt(14)}</span></p><button class="b pr lg" onclick="show('onboard')">Set up your workspace</button></div></div>`},
+onboard(){const o=F.ob,S4=["Company","Attendance rules","Employees","Biometric"],B=[
+`<h3>Where do you work?</h3><label>First location<br><input value="${o.loc}" onchange="F.ob.loc=this.value"></label><label>Time zone<br><select><option>Asia/Kolkata (IST)</option></select></label><label>Financial year starts<br><select><option>April</option><option>January</option></select></label>`,
+`<h3>How do you count a day?</h3><label>Default shift<br><select onchange="F.ob.shift=this.value">${["General 09:30–18:30","Night 18:30–03:30"].map(s=>`<option ${o.shift===s?"selected":""}>${s}</option>`).join("")}</select></label><label><input type="checkbox" ${o.sat?"checked":""} onchange="F.ob.sat=this.checked"> 2nd and 4th Saturdays are weekly offs</label><p class="mu">Full day at 8h, half day at 4h, 15 minutes grace. You can change these later.</p>`,
+`<h3>Add your people</h3><p><input type="file" accept=".csv" aria-label="Employee CSV" onchange="F.ob.file=this.files[0]?this.files[0].name:'';F.ob.emps=F.emp;show('onboard')"></p><p><button class="b" onclick="F.ob.emps=5;F.ob.file='';show('onboard')">Add 5 sample employees</button></p><p class="${o.emps?"ok":"mu"}">${o.emps?"Added "+o.emps+" employees"+(o.file?" from "+o.file:"")+".":"No employees yet. You can also add them later."}</p>`,
+`<h3>Connect biometric devices</h3><p>Install the bridge on a PC on your office network and enter this pairing code.</p><pre>${o.pair}</pre><p class="mu">Devices that push punches directly can use your tenant API key instead.</p>`][o.step];
+return `<div class="pub">${PN()}<div class="card fm" style="max-width:520px"><h2>Set up your workspace</h2><p class="mu">Step ${o.step+1} of 4: ${S4[o.step]}</p><div class="stp">${S4.map((_,i)=>`<i class="${i<=o.step?"d":""}"></i>`).join("")}</div>${B}<p style="margin-top:16px">${o.step?'<button class="b" onclick="obn(-1)">Back</button> ':""}<button class="b pr" onclick="obn(1)">${o.step===3?"Finish and open dashboard":"Continue"}</button> <button class="l" onclick="obn(9)">Skip for now</button></p></div></div>`}};
+function show(v){if(v==="checkout"&&!F.acct)v="signup";F.view=v;if(v!=="signup")F.vs=0;$("fl").hidden=v==="app";$("ap").hidden=v!=="app";if(v==="app")draw();else $("fl").innerHTML=FL[v]();window.scrollTo(0,0)}
+function er(m){$("er").textContent=m}
+function pick(i){F.plan=i;const a=F.acct;if(a&&a.t!=null){TEN[a.t].p=i;S.t=a.t;S.v="billing";show("app")}else show(a?"checkout":"signup")}
+function su(){const v=id=>$(id).value.trim(),t={company:v("co"),name:v("nm"),email:v("em").toLowerCase(),pw:$("pw").value};
+if(!t.company||!t.name)return er("Enter your company and your name.");if(!/^\S+@\S+\.\S+$/.test(t.email))return er("Enter a valid work email.");if(t.pw.length<8)return er("Use a password with at least 8 characters.");if(F.accts.some(a=>a.email===t.email))return er("An account with this email exists. Log in instead.");F.tmp=t;F.vs=1;show("signup")}
+function vf(){if($("cd").value.trim()!=="482913")return er("That code doesn’t match. Check your email and try again.");const a={...F.tmp,t:null};F.accts.push(a);F.acct=a;show("checkout")}
+function lg(){const e=$("le").value.trim().toLowerCase(),p=$("lp").value,a=F.accts.find(x=>x.email===e&&x.pw===p);if(!a)return er("Email or password doesn’t match.");F.acct=a;openApp()}
+function openApp(){const a=F.acct;if(a.t==null)return show("checkout");S.t=a.t;S.v="dashboard";show("app")}
+function out(){F.acct=null;show("landing")}
+function pay(){if(F.pay==="now"){const f1=$("pf").value;if(F.pm==="upi"&&!/@/.test(f1))return er("Enter a valid UPI ID, like name@bank.");if(F.pm==="card"&&f1.replace(/\D/g,"").length<12)return er("Enter a valid card number.")}
+const b=$("pb");b.disabled=true;b.textContent="Processing…";setTimeout(finish,1200)}
+function finish(){const q=quote(),a=F.acct;F.inv.push({no:"INV-2026-"+(1001+F.inv.length),date:dt(),plan:PL[F.plan],emp:F.emp,snap:F.snap,q,st:F.pay==="now"?"Paid":"Trial"});
+TEN.push({n:a.company,p:F.plan,e:F.emp});a.t=TEN.length-1;S.t=a.t;S.addons.snap=F.snap;F.trial=F.pay!=="now";show("receipt")}
+function obn(d){const o=F.ob;if(d===9||o.step+d>3){S.t=F.acct.t;S.v="dashboard";return show("app")}o.step=Math.max(0,o.step+d);if(o.step===3&&!o.pair)o.pair="T2G-"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();show("onboard")}
+V.billing=function(){const own=F.acct&&F.acct.t===S.t;return "<h2>Billing</h2>"+(own?`<div class="grid"><div class="card"><h3>Current plan</h3><p><b>${PL[TEN[S.t].p]}</b>, ${TEN[S.t].e} employees${F.trial?". Trial ends "+dt(14):""}</p><button class="b" onclick="show('pricing')">Change plan</button></div><div class="card"><h3>Add-ons</h3><p>${S.addons.snap?"Snapshot monitoring enabled":"None"}</p></div></div><div class="card"><h3>Invoices</h3><div class="tw"><table><tr><th>Number</th><th>Date</th><th>Amount</th><th>Status</th></tr>${F.inv.map(v=>`<tr><td>${v.no}</td><td>${v.date}</td><td>${inr(v.q.tot)}</td><td>${v.st}</td></tr>`).join("")}</table></div></div>`:`<div class="card"><p class="mu">This is a demo tenant, so billing doesn’t apply. Sign up to see a real subscription here.</p></div>`)};
+FL.landing=function(){
+const cells=[...Array(35)].map((_,i)=>{const d=i+1,x=d<=30?dayInfo(d):{st:""};return `<i class="mc ${x.st?"k s-"+x.st:""}">${d<=30?d:""}</i>`}).join("");
+const wk=["S","M","T","W","T","F","S"].map(d=>`<i class="mc" style="background:none;height:20px">${d}</i>`).join("");
+return `<div class="hb"><div class="pub">${PN()}<div class="hero"><div>
+<h1>Close payroll without the attendance arguments.</h1>
+<p class="mu" style="font-size:17px;max-width:460px">Biometric punches, night shifts, leave and approvals in one system, with every attendance status explained to the minute.</p>
+<p style="margin-top:24px"><button class="b pr lg" onclick="show('signup')">Start 14-day free trial</button> <button class="b lg" onclick="show('pricing')">See pricing</button></p>
+<p class="mu">No card needed. Data hosted in Mumbai.</p></div>
+<div class="mw"><div class="dots"><i></i><i></i><i></i></div><b>My attendance · November 2026</b><div class="mg">${wk}${cells}</div>
+<div class="fc"><b>12 Nov · <span class="chip s-INC">INC</span></b><ol class="tr"><li>Shift starting 09:30 owns 3 punches</li><li>Pair 09:40 → 10:50 = 1h 10m</li><li>13:00 has no matching OUT</li></ol></div></div></div></div></div>
+<div class="pub"><div class="stt"><div><b>18:30–03:30</b><span class="mu">Night shifts handled</span></div><div><b>Asia/Kolkata</b><span class="mu">Time zone built in</span></div><div><b>GST invoices</b><span class="mu">UPI and card billing</span></div><div><b>₹25</b><span class="mu">From, per employee a month</span></div></div>
+<div class="fes"><div class="fe"><b>Night shifts that just work</b><span class="mu">A shift starting at 18:30 owns every punch until the next morning, so nothing lands on the wrong day.</span></div><div class="fe"><b>Every status is explained</b><span class="mu">Employees and HR see exactly why a day is present, half day or incomplete, before payroll closes.</span></div><div class="fe"><b>Any biometric device</b><span class="mu">Install the bridge on your office network or push from the device. Unknown employee codes wait in a queue instead of vanishing.</span></div></div>
+<div class="band"><h2>See your own attendance data in minutes.</h2><p style="opacity:.75">Set up in an afternoon. Cancel any time.</p><button class="b pr lg" onclick="show('signup')">Start 14-day free trial</button></div>
+<div class="ftr"><span>© 2026 Tech2Globe. Prototype with placeholder prices.</span><span>Privacy · Security · Contact</span></div></div>`};
+/* ===== HRMS module (timesheets) mirrored from Workroom menu + installed modules ===== */
+document.head.insertAdjacentHTML("beforeend","<style>aside small.gh{margin:8px 10px 2px;font-size:11px;color:#51608a}.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.tabs button{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acs);color:var(--ac);border-color:var(--ac);font-weight:600}.bc{color:var(--mu);font-size:12.5px;margin-bottom:8px}.bc code{background:var(--bg);padding:1px 5px;border-radius:4px}.rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}</style>");
+const MODS=[["timesheets","Timesheet Attendance Management","Attendance, leave, shifts, approvals, reports, API","People (core)","1.1.8"],["hr_profile","HR Records","Org chart, records, onboarding, contracts, resignation","People + Records",""],["recruitment","Recruitment","Campaigns, candidates, interviews, public portal","Hire",""],["assets","Asset Management","Allocation, depreciation, broken","Assets add-on",""],["prchat","Perfex CRM Powerful Chat","Staff chat","Dropped: use Slack or Teams",""],["goals","Goals","Staff goals and widget","Folds into Performance",""],["surveys","Surveys","Staff surveys","Add-on candidate",""],["exports","CSV Export Manager","CSV exports","Platform export service",""],["menu_setup","Menu Setup","Menu customisation","Replaced by entitlements",""],["theme_style","Theme Style","Theme tweaks","Replaced by branding tokens",""],["ultimate_orange_theme","Ultimate Orange Theme","Primary UI skin","Replaced by design system",""]];
+S.mods=Object.fromEntries(MODS.map(m=>[m[0],true]));S.fl={route:false,wp:false};S.hs={};S.ht="manage_leave";S.rp="Attendance report";S.sat={2:1,4:1};S.exp="";
+S.el=[["Asha Rao",6,11.25,1],["Vikram Shah",4,11.25,3],["Meera Iyer",9,11.25,0],["Rohan Das",2,11.25,2]];
+const FM={attendance:"timesheets",engine:"timesheets",leave:"timesheets",approvals:"timesheets",biometric:"timesheets",shifts:"timesheets",records:"hr_profile",recruit:"recruitment",perf:"goals",assets:"assets"};
+MOD.forEach(m=>{if(FM[m.id])m.f=FM[m.id]});
+const HX=[["attendance","Attendance Info","Attendance","admin/timesheets/my_attendance","attendance_management",0],["h_reg","Regularization & Permission","Attendance","admin/timesheets/attendance_regularization","additional_timesheets_management",0],["biometric","Biometric Attendance","Attendance","admin/biometric","attendance_management",0],["h_chk","Check Employee Attendance","Attendance","admin/timesheets/check_employee_attendance","attendance_management",0],["approvals","Regularization Approvals","Attendance","admin/timesheets/requisition_manage?tab=additional_timesheets","additional_timesheets_management",0],["engine","Attendance Engine lab","Attendance","(new in the SaaS)","golden-tested rules",0],
+["leave","Leave apply","Leave","admin/timesheets/requisition_manage","leave_management",0],["h_bal","Leave Balance","Leave","admin/staff/leave_balance","leave_management",0],["h_hol","Holiday Calendar","Leave","admin/holiday/calendar","all staff",0],["h_sat","Manage Saturday","Leave","admin/holiday/manageHoliday","admin, manager, HR",0],["h_el","Manage Earned Leave","Leave","admin/staff/manage_earned_leave","admin, HR",0],
+["h_sw","Shiftwork","Shift","admin/timesheets/table_shiftwork","table_shiftwork_management",1],["h_sm","Shift Management","Shift","admin/timesheets/shift_management","table_shiftwork_management",1],["h_st","Shift Type","Shift","admin/timesheets/manage_shift_type","table_shiftwork_management",1],
+["h_route","Route management","Optional","admin/timesheets/route_management","route_management",1],["h_wp","Workplace management","Optional","admin/timesheets/workplace_mgt","table_workplace_management",1],
+["h_rep","Reports","Reports","admin/timesheets/reports","report_management",0],["h_set","Settings","Settings","admin/timesheets/setting","admin, super admin, HR",0]];
+HX.forEach(x=>{if(!MOD.some(m=>m.id===x[0]))MOD.push({id:x[0],nm:x[1],min:x[5],core:1,f:"timesheets"})});MOD.push({id:"modules",nm:"Installed modules",min:0,core:1});
+const av0=av;av=m=>{const k=m.f||FM[m.id];if(k&&!S.mods[k])return false;if(m.id==="h_route"&&!S.fl.route||m.id==="h_wp"&&!S.fl.wp)return false;return av0(m)};
+const lk0=V.lock;V.lock=m=>{const k=m.f||FM[m.id];return k&&!S.mods[k]?`<h2>${m.nm}</h2><div class="card"><h3>Module turned off</h3><p class="mu">The ${k} module is disabled for this tenant.</p><button class="b pr" onclick="go('modules')">Open installed modules</button></div>`:lk0(m)};
+nav=function(){const it=(id,nm)=>{const m=MOD.find(x=>x.id===id),l=!av(m);return `<button class="nv ${S.v===id?"on":""} ${l?"lk":""}" onclick="go('${id}')"><span>${nm}</span><span>${l?"🔒":""}</span></button>`};
+let h=`<h1>Workroom</h1><small>${TEN[S.t].n}</small>`+it("dashboard","Home");
+if(S.mods.timesheets){h+="<small>HRMS</small>";let g="";HX.forEach(x=>{if(x[0]==="h_route"&&!S.fl.route||x[0]==="h_wp"&&!S.fl.wp)return;if(x[2]!==g){g=x[2];h+=`<small class="gh">${g}</small>`}h+=it(x[0],x[1])})}
+h+="<small>Other modules</small>"+[["records","HR records"],["recruit","Recruitment"],["perf","Performance"],["snap","Snapshot"],["assets","Assets"],["modules","Installed modules"],["billing","Billing"]].map(a=>it(a[0],a[1])).join("");$("nav").innerHTML=h};
+const tb=(c,r)=>`<div class="tw"><table><tr>${c.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const N={},TM=[["Asha Rao","Engineering","day","paired","09:28, 13:02, 13:45, 18:35"],["Vikram Shah","Sales","day","paired","09:40, 10:50, 13:00"],["Meera Iyer","HR","day","paired","09:35, 14:10"],["Rohan Das","Operations","night","span","18:28, 03:34+1"],["Priya Nair","Engineering","day","paired","09:31, 18:40"],["Imran Khan","Support","night","paired","18:30, 22:00, 22:30, 02:15+1"],["Neha Gupta","Finance","day","paired",""],["Karan Mehta","Engineering","day","paired","06:05, 09:31, 18:40"]];
+N.h_chk=()=>{const dp=S.dep||"All",rows=TM.filter(t=>dp==="All"||t[1]===dp).map(t=>{const r=run(SH[t[2]],t[3],t[4]?t[4].split(",").map(pt):[],{});return [t[0],t[1],SH[t[2]].nm.split(" ")[0],`<span class="chip s-${r.st}">${r.st}</span>`,r.p.length?f(r.p[0]):"–",r.p.length?f(r.p[r.p.length-1]):"–",hm(r.w)]});
+return `<h2>Check employee attendance</h2><p class="mu">Team view for managers and HR. Statuses come from the Attendance Engine.</p><p><select aria-label="Department" onchange="S.dep=this.value;draw()">${["All","Engineering","Sales","HR","Operations","Support","Finance"].map(d=>`<option ${d===dp?"selected":""}>${d}</option>`).join("")}</select></p><div class="card">${tb(["Employee","Department","Shift","Status","First IN","Last OUT","Worked"],rows)}</div>`};
+N.h_reg=()=>{const ds=[...Array(27)].map((_,i)=>i+1).filter(d=>{const s=dayInfo(d).st;return s==="INC"||s==="AB"});
+return `<h2>Regularization and permission</h2><p class="mu">Ask your manager to correct a day. Approved requests override the calendar.</p><div class="card" style="max-width:520px"><p>Day<br><select id="rd">${ds.map(d=>`<option value="${d}">${d} Nov · ${dayInfo(d).st}</option>`).join("")||"<option value=\"0\">No days need regularising</option>"}</select></p><p>Reason<br><input id="rr" style="width:100%" placeholder="Forgot to punch out for lunch"></p><button class="b pr" onclick="regSub()">Send for approval</button></div>`};
+function regSub(){const d=+$("rd").value;if(!d)return;S.req.push({id:Date.now(),ty:"reg",who:"Asha Rao",d,txt:"Regularise "+d+" Nov – "+($("rr").value||"no reason given"),st:"pending"});go("approvals")}
+N.h_bal=()=>`<h2>Leave balance</h2><p class="mu">Team view. Earned leave accrues monthly.</p><div class="card">${tb(["Employee","CL","SL","EL"],S.el.map(r=>[r[0],"9","6",(r[1]+r[2]-r[3]).toFixed(2)]))}</div>`;
+N.h_hol=()=>`<h2>Holiday calendar 2026</h2><p class="mu">One calendar per location. Weekly offs are managed separately.</p><div class="card">${tb(["Date","Holiday","Type"],[["26 Jan","Republic Day","National"],["15 Aug","Independence Day","National"],["2 Oct","Gandhi Jayanti","National"],["9 Nov","Company holiday","Company"],["25 Dec","Christmas","Optional"]])}</div>`;
+N.h_sat=()=>{const off=[7,14,21,28].filter((d,i)=>S.sat[i+1]);return `<h2>Manage Saturdays</h2><p class="mu">Choose which Saturdays are weekly offs.</p><div class="card">${[1,2,3,4,5].map(n=>`<div class="rw"><span>${n}${["st","nd","rd","th","th"][n-1]} Saturday</span><input type="checkbox" aria-label="Saturday ${n}" ${S.sat[n]?"checked":""} onchange="S.sat[${n}]=this.checked?1:0;draw()"></div>`).join("")}<p>November 2026 Saturdays off: <b>${off.length?off.join(", ")+" Nov":"none"}</b></p></div>`};
+N.h_el=()=>`<h2>Manage earned leave</h2><p class="mu">Accrual runs monthly as a scheduled job. You can also run it now.</p><div class="card">${tb(["Employee","Opening","Accrued","Used","Balance"],S.el.map(r=>[r[0],r[1],r[2].toFixed(2),r[3],(r[1]+r[2]-r[3]).toFixed(2)]))}<p><button class="b pr" onclick="S.el.forEach(r=>r[2]+=1.25);draw()">Run monthly accrual (+1.25)</button></p></div>`;
+N.h_sw=()=>{const C={G:"P",N:"H",E:"WFH",O:"WO"},R=[["Asha Rao","GGGGGOO"],["Rohan Das","NNNNNOO"],["Imran Khan","GGNNNOO"],["Meera Iyer","EEEGGOO"]];return `<h2>Shiftwork</h2><p class="mu">Weekly roster. G general, N night, E early, O off.</p><div class="card">${tb(["Employee","Mon","Tue","Wed","Thu","Fri","Sat","Sun"],R.map(r=>[r[0],...r[1].split("").map(c=>`<span class="chip s-${C[c]}">${c}</span>`)]))}</div>`};
+N.h_sm=()=>`<h2>Shift management</h2><p class="mu">Shift templates. A shift that crosses midnight owns punches until the next morning.</p><div class="card">${tb(["Shift","Start","End","Crosses midnight","Grace","Full / half day"],[["General","09:30","18:30","No","15 min","8h / 4h"],["Night","18:30","03:30","Yes","15 min","8h / 4h"],["Early","06:00","15:00","No","10 min","8h / 4h"]])}</div>`;
+N.h_st=()=>`<h2>Shift types</h2><div class="card">${tb(["Type","How it works","Used for"],[["Fixed","Same shift every working day","Office staff"],["Rotational","Roster changes by week","Support, operations"],["Flexible","Hours target, any start time","Field and WFH staff"]])}</div>`;
+N.h_route=()=>`<h2>Route management</h2><p class="mu">Optional. Turned on in Settings, timekeeping.</p><div class="card">${tb(["Route","Points","Assigned"],[["Gurugram to Manesar","6","Sales team"],["Noida to Greater Noida","4","Field support"]])}</div>`;
+N.h_wp=()=>`<h2>Workplace management</h2><p class="mu">Optional. Geo-based attendance.</p><div class="card">${tb(["Workplace","Coordinates","Radius"],[["Gurugram HQ","28.4595, 77.0266","150 m"],["Noida annex","28.5355, 77.3910","100 m"]])}</div>`;
+const RP=["Attendance report","Working hours","Check-in/out progress","Check-in/out by route","Check-in/out by workplace","Report of leave","Leave by department","Annual leave","General summation","History check-in/out","HR is working","Manage requisition"];
+N.h_rep=()=>{const L=RP.filter(r=>!(/route/.test(r)&&!S.fl.route)&&!(/workplace/.test(r)&&!S.fl.wp)),k=/leave|requisition/i.test(S.rp)?["CL","SL","EL","Total"]:/hours|progress|History/i.test(S.rp)?["Days","Hours","Late","Early out"]:["Present","Half day","Absent","INC"];
+return `<h2>Reports</h2><div class="tabs">${L.map(r=>`<button class="${r===S.rp?"on":""}" onclick="S.rp='${r}';S.exp='';draw()">${r}</button>`).join("")}</div><div class="card"><h3>${S.rp} · November 2026</h3>${tb(["Employee","Department",...k],TM.slice(0,6).map((t,i)=>[t[0],t[1],...k.map((_,j)=>(i*7+j*3+S.rp.length)%9)]))}<p><button class="b" onclick="S.exp='Export queued. We email you when it is ready.';draw()">Export</button> <span class="mu">${S.exp}</span></p><p class="mu">Sample figures.</p></div>`};
+const ST={manage_leave:[["Leave year starts","s",["January","April"]],["Carry forward unused leave","t",1],["Allow half-day leave","t",1]],manage_dayoff:[["Weekly off","s",["Sunday","Saturday and Sunday"]],["Count 2nd and 4th Saturdays as off","t",1]],approval_process:[["Leave approval","s",["Manager","Manager, then HR","HR"]],["Regularisation approval","s",["Manager","Manager, then HR"]],["Remind before approval expires","t",1]],timekeeping_settings:[["Allow attendance by route","f","route"],["Allow attendance by coordinates (workplaces)","f","wp"],["Auto check-out at shift end","t",1],["Check-in reminder","t",1]],default_settings:[["Default shift","s",["General 09:30–18:30","Night 18:30–03:30"]],["Time zone","s",["Asia/Kolkata (IST)"]],["Grace period","s",["10 minutes","15 minutes","30 minutes"]]]};
+const TABS=Object.keys(ST).concat(["type_of_leave","permission","valid_ip","reset_data","api_integration","scheduled_jobs"]);
+const ctl=c=>{const k=c[0],v=S.hs[k];if(c[1]==="s")return `<select aria-label="${k}" onchange="S.hs['${k}']=this.value">${c[2].map(o=>`<option ${v===o?"selected":""}>${o}</option>`).join("")}</select>`;const fl=c[1]==="f",on=fl?S.fl[c[2]]:(v===undefined?!!c[2]:v);return `<input type="checkbox" aria-label="${k}" ${on?"checked":""} onchange="${fl?`S.fl.${c[2]}=this.checked;draw()`:`S.hs['${k}']=this.checked`}">`};
+const JB=[["timesheets_cron_approval","Approval reminders","Every 30 minutes"],["auto_checkout_cron","Auto check-out","At shift end"],["auto_remider_checkin","Check-in reminder","09:45 on working days"],["auto_notification_of_approval_expiration","Approval expiry notice","Daily 08:00 IST"]];
+const PM=[["attendance_management","✓","✓","✓","own"],["leave_management","✓","✓","✓","own"],["additional_timesheets_management","✓","✓","✓","own"],["table_shiftwork_management","✓","✓","✓","–"],["report_management","✓","✓","✓","–"],["route_management","✓","✓","–","–"],["table_workplace_management","✓","✓","–","–"]];
+N.h_set=()=>{const t=S.ht;let b;
+if(ST[t])b=ST[t].map(c=>`<div class="rw"><span>${c[0]}</span>${ctl(c)}</div>`).join("");
+else if(t==="type_of_leave")b=tb(["Code","Name","Paid","Yearly quota"],[["CL","Casual leave","Yes","12"],["SL","Sick leave","Yes","8"],["EL","Earned leave","Yes","15, accrues"],["CO","Compensatory off","Yes","By approval"],["LOP","Loss of pay","No","–"]]);
+else if(t==="permission")b=tb(["Permission","Admin","HR","Manager","Employee"],PM);
+else if(t==="valid_ip")b=`<p class="mu">Web check-in is allowed only from these networks. Leave empty to allow anywhere.</p><textarea rows="4" style="width:100%" aria-label="Allowed IP ranges">103.21.58.0/24\n49.36.0.0/16</textarea>`;
+else if(t==="reset_data")b=`<p>Deletes attendance data for a date range. Closed payroll months can’t be reset.</p><button class="b" disabled>Reset attendance data</button>`;
+else if(t==="api_integration")b=`<pre>POST /v1/attendance/checkin\nPOST /v1/ingest/punches     (bridge)\nKey: wr_live_••••••••3f9a</pre><p class="mu">Replaces the check_in_out_post endpoint of the old REST controller.</p>`;
+else b=tb(["Old cron hook","SaaS scheduled job","Schedule",""],JB.map(j=>[j[0],j[1],j[2],`<button class="b" onclick="S.exp='Queued: ${j[1]}';draw()">Run now</button>`]))+`<p class="mu">${S.exp}</p>`;
+return `<h2>HRMS settings</h2><div class="tabs">${TABS.map(x=>`<button class="${x===t?"on":""}" onclick="S.ht='${x}';S.exp='';draw()">${x.replace(/_/g," ")}</button>`).join("")}</div><div class="card">${b}</div>`};
+N.modules=()=>`<h2>Installed modules</h2><p class="mu">The 11 Workroom modules as entitlements. Turn one off to see its menu lock for this tenant. modules.zip is a backup, not a module.</p><div class="card">${tb(["Folder","Registered name","Role","In the SaaS","Status"],MODS.map(m=>[`<code>${m[0]}</code>`,m[1],m[2],m[3],`<button class="b ${S.mods[m[0]]?"":"pr"}" onclick="S.mods['${m[0]}']=!S.mods['${m[0]}'];draw()">${S.mods[m[0]]?"Turn off":"Turn on"}</button>`]))}</div>`;
+Object.assign(V,N);
+HX.forEach(x=>{const g=V[x[0]];V[x[0]]=()=>`<div class="bc">HRMS › ${x[2]} › ${x[1]} · ${x[3][0]==="("?x[3]:"replaces <code>"+x[3]+"</code>"} · permission: ${x[4]}</div>`+g()});
+V.modules=N.modules;
+/* ===== Top navigation with HRMS dropdown (GreytHR-style) ===== */
+document.head.insertAdjacentHTML("beforeend","<style>.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:0;height:auto;z-index:30;display:flex;align-items:center;gap:4px;padding:10px 24px;overflow:visible;border-bottom:1px solid rgba(255,255,255,.06)}aside h1{margin:0 18px 0 0}.tn{background:none;border:0;color:#cfd6e8;font:inherit;font-weight:500;padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}.tn:hover{background:rgba(255,255,255,.08)}.tn.on{background:rgba(124,155,255,.22);color:#fff}.dd{position:relative}.pnl{position:absolute;top:calc(100% + 10px);left:0;z-index:40;width:min(880px,92vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:16px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);padding:16px}.gt{font:600 12px Sora,sans-serif;color:var(--mu);margin:0 8px 6px}.pi{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 8px;border-radius:8px;font:inherit;cursor:pointer}.pi:hover{background:var(--bg)}.pi.on{background:var(--acs);color:var(--ac);font-weight:600}.pi.lk{color:var(--mu)}.tt{color:#8b99ba;font-size:13px;margin:0 10px}.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2f5bff,#18c8a3);color:#fff;font-weight:600;font-size:12px}@media(max-width:780px){aside{flex-wrap:wrap;padding:8px 12px;overflow:visible}aside h1{display:block}.tt{display:none}.pnl{position:fixed;left:8px;right:8px;top:104px;width:auto;max-height:68vh;overflow:auto}}</style>");
+S.dd=null;
+function tgl(k){S.dd=S.dd===k?null:k;nav()}
+go=function(v){S.dd=null;S.v=v;location.hash=v;draw()};
+nav=function(){
+const it=(id,nm)=>{const m=MOD.find(x=>x.id===id),l=!av(m);return `<button class="pi ${S.v===id?"on":""} ${l?"lk":""}" onclick="go('${id}')">${nm}${l?" 🔒":""}</button>`};
+const ids=HX.map(x=>x[0]),groups=[];
+HX.forEach(x=>{if(x[0]==="h_route"&&!S.fl.route||x[0]==="h_wp"&&!S.fl.wp)return;let g=groups.find(y=>y[0]===x[2]);if(!g){g=[x[2],[]];groups.push(g)}g[1].push(it(x[0],x[1]))});
+const hr=S.mods.timesheets?`<div class="dd"><button class="tn ${ids.includes(S.v)||S.dd==="hrms"?"on":""}" aria-haspopup="true" aria-expanded="${S.dd==="hrms"}" onclick="tgl('hrms')">HRMS ▾</button>${S.dd==="hrms"?`<div class="pnl">${groups.map(g=>`<div><div class="gt">${g[0]}</div>${g[1].join("")}</div>`).join("")}</div>`:""}</div>`:"";
+const oth=[["records","HR records"],["recruit","Recruitment"],["perf","Performance"],["snap","Snapshot"],["assets","Assets"]];
+const ot=`<div class="dd"><button class="tn ${oth.some(a=>a[0]===S.v)||S.dd==="other"?"on":""}" aria-haspopup="true" aria-expanded="${S.dd==="other"}" onclick="tgl('other')">More modules ▾</button>${S.dd==="other"?`<div class="pnl" style="width:min(260px,92vw);grid-template-columns:1fr">${oth.map(a=>it(a[0],a[1])).join("")}</div>`:""}</div>`;
+const u=F.acct?F.acct.name:"Demo Admin",ini=u.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+$("nav").innerHTML=`<h1>Workroom</h1><button class="tn ${S.v==="dashboard"?"on":""}" onclick="go('dashboard')">Home</button>${hr}${ot}<button class="tn ${S.v==="modules"?"on":""}" onclick="go('modules')">Installed modules</button><button class="tn ${S.v==="billing"?"on":""}" onclick="go('billing')">Billing</button><span style="flex:1"></span><span class="tt">${TEN[S.t].n}</span><span class="av" title="${u}">${ini}</span>`};
+document.addEventListener("click",e=>{if(S.dd&&!e.target.closest(".dd")){S.dd=null;nav()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.dd){S.dd=null;nav()}});
+/* ===== Sidebar (in addition to the top bar) ===== */
+document.head.insertAdjacentHTML("beforeend","<style>.app{grid-template-columns:252px minmax(0,1fr);grid-template-rows:auto 1fr}aside{grid-column:1/-1}#sb{background:var(--pn);border-right:1px solid var(--ln);padding:14px 10px 20px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;align-self:start}.sh{font:600 11px Sora,sans-serif;color:var(--mu);margin:16px 10px 4px}.sg{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:600 13px Sora,sans-serif;padding:8px 10px;border-radius:9px;cursor:pointer}.sg:hover{background:var(--bg)}.si{display:block;width:100%;text-align:left;border:0;background:none;color:var(--mu);padding:6px 10px 6px 24px;border-radius:8px;font:inherit;cursor:pointer}.si.s0{padding-left:10px;color:var(--ink)}.si:hover{background:var(--bg);color:var(--ink)}.si.on{background:var(--acs);color:var(--ac);font-weight:600}@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}#sb{display:none}}</style>");
+
+/* ===== greytHR-style nested sidebar: HRMS > folders > sub-folders ===== */
+document.head.insertAdjacentHTML("beforeend",`<style>
+#sb{padding:10px 8px 20px;background:var(--pn)}
+#sb .sh{font:600 11px Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:18px 12px 6px}
+#sb .fr{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:500 14px/1.3 inherit;font-family:inherit;padding:11px 12px;border-radius:8px;cursor:pointer;text-align:left}
+#sb .fr:hover{background:var(--bg)}
+#sb .fr.open{font-weight:600}
+#sb .fr.has{color:var(--ac)}
+#sb .fr svg{width:16px;height:16px;flex:none;color:var(--mu);transition:transform .18s ease}
+#sb .fr.open svg{transform:rotate(180deg)}
+#sb .fr.sub{font-size:13px;padding:8px 10px}
+#sb .ch{margin:0 0 4px 18px;padding-left:8px;border-left:1px solid var(--ln)}
+#sb .ch .ch{margin-left:12px}
+#sb .lf{display:block;width:100%;text-align:left;border:0;background:none;color:var(--mu);padding:7px 10px;border-radius:8px;font:13px/1.35 inherit;font-family:inherit;cursor:pointer}
+#sb .lf:hover{background:var(--bg);color:var(--ink)}
+#sb .lf.on{background:var(--acs);color:var(--ac);font-weight:600}
+#sb .lf.top{color:var(--ink);font-size:14px;font-weight:500;padding:11px 12px}
+#sb .lf.top.on{color:var(--ac)}
+</style>`);
+const CHEV='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
+const LF=(n,v)=>({n,v}),FD=(n,c)=>({n,c});
+const TREE=[
+ LF("Home","dashboard"),
+ FD("Attendance",[LF("Attendance Info","attendance"),LF("Regularization & Permission","h_reg"),LF("Biometric Attendance","biometric"),LF("Check Employee Attendance","h_chk"),LF("Regularization Approvals","approvals"),LF("Attendance Engine lab","engine")]),
+ FD("Leave",[LF("Leave apply","leave"),LF("Leave Balance","h_bal"),LF("Holiday Calendar","h_hol"),LF("Manage Saturday","h_sat"),LF("Manage Earned Leave","h_el")]),
+ FD("Shift",[LF("Shiftwork","h_sw"),LF("Shift Management","h_sm"),LF("Shift Type","h_st")]),
+ FD("Optional",[LF("Route management","h_route"),LF("Workplace management","h_wp")]),
+ FD("Reports",[
+   FD("Attendance",[LF("Attendance report","h_rep"),LF("Working hours","h_rep"),LF("Check-in/out progress","h_rep"),LF("History check-in/out","h_rep")]),
+   FD("Leave",[LF("Report of leave","h_rep"),LF("Leave by department","h_rep"),LF("Annual leave","h_rep")]),
+   FD("Summary",[LF("General summation","h_rep"),LF("HR is working","h_rep"),LF("Manage requisition","h_rep")])]),
+ FD("Settings",[
+   FD("Leave & days off",[LF("Manage leave","h_set"),LF("Manage day off","h_set"),LF("Type of leave","h_set")]),
+   FD("Attendance rules",[LF("Timekeeping settings","h_set"),LF("Default settings","h_set"),LF("Valid IP","h_set")]),
+   FD("Workflow & access",[LF("Approval process","h_set"),LF("Permission","h_set")]),
+   FD("Data & API",[LF("Reset data","h_set"),LF("API integration","h_set")])])
+];
+const hide=v=>v==="h_route"&&!S.fl.route||v==="h_wp"&&!S.fl.wp;
+const kids=(n,p)=>(n.c||[]).map(x=>({...x,k:p+"/"+x.n}));
+S.og={};S.sk=null;
+const shared=v=>v==="h_rep"||v==="h_set";
+const hasView=(n,v)=>n.c?n.c.some(x=>hasView(x,v)):(n.v===v);
+const isOn=(n,k)=>n.v===S.v&&(!shared(n.v)||S.sk===k);
+const hasOn=(n,k)=>n.c?kids(n,k).some(x=>hasOn(x,x.k)):isOn(n,k);
+const isOpen=(n,k)=>S.og[k]===undefined?hasOn(n,k):S.og[k];
+function sg(k,cur){S.og[k]=!(S.og[k]===undefined?cur:S.og[k]);sb()}
+function gk(k,v){S.sk=k;go(v)}
+const go1=go;go=function(v){if(!shared(v))S.sk=null;go1(v)};
+function sb(){let el=$("sb");if(!el){el=document.createElement("nav");el.id="sb";el.setAttribute("aria-label","Sidebar");$("nav").insertAdjacentElement("afterend",el)}
+const lock=v=>{const m=MOD.find(x=>x.id===v);return m&&!av(m)?" 🔒":""};
+const rnd=(n,k,d)=>{
+ if(n.c){const kk=kids(n,k).filter(x=>!(x.v&&hide(x.v)));if(!kk.length)return"";const o=isOpen(n,k),on=hasOn(n,k);
+  return `<button class="fr ${d?"sub":""} ${o?"open":""} ${on&&!o?"has":""}" aria-expanded="${o}" onclick="sg('${k.replace(/'/g,"\\'")}',${on})"><span>${n.n}</span>${CHEV}</button>`+(o?`<div class="ch">${kk.map(x=>rnd(x,x.k,d+1)).join("")}</div>`:"")}
+ if(hide(n.v))return"";
+ const top=d===0;
+ return `<button class="lf ${top?"top":""} ${isOn(n,k)?"on":""}" onclick="gk('${k.replace(/'/g,"\\'")}','${n.v}')">${n.n}${lock(n.v)}</button>`};
+let h='';
+h+=TREE.filter((_,i)=>i===0).map(n=>rnd(n,"/"+n.n,0)).join("");
+if(S.mods.timesheets){h+='<div class="sh">HRMS</div>'+TREE.slice(1).map(n=>rnd(n,"/"+n.n,0)).join("")}
+h+='<div class="sh">Modules</div>'+[["records","HR records"],["recruit","Recruitment"],["perf","Performance"],["snap","Snapshot"],["assets","Assets"]].map(a=>`<button class="lf top ${S.v===a[0]?"on":""}" onclick="go('${a[0]}')">${a[1]}${lock(a[0])}</button>`).join("")+'<div class="sh">Account</div>'+`<button class="lf top ${S.v==="modules"?"on":""}" onclick="go('modules')">Installed modules</button><button class="lf top ${S.v==="billing"?"on":""}" onclick="go('billing')">Billing</button>`;
+h+=`<div class="card" style="margin:16px 4px 0;padding:12px"><b>${PL[TEN[S.t].p]} plan</b><br><span class="mu">${TEN[S.t].e} employees</span></div>`;el.innerHTML=h}
+const nav0=nav;nav=function(){nav0();sb()};
+show("landing");
+</script>
+</body>
+</html>
