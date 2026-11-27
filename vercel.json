@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Workroom_HRMS_Prototype_sidebar.html"
+    }
+  ]
+}
