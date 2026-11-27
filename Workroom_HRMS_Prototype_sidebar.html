@@ -216,7 +216,7 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(MOD.
 /* ===== SaaS flow: landing → pricing → signup → checkout → onboarding → app ===== */
 const F={view:"landing",bill:"m",emp:100,plan:1,snap:false,mon:10,acct:null,vs:0,tmp:null,inv:[],trial:false,pay:"trial",pm:"upi",gst:"",
 ob:{step:0,loc:"Gurugram HQ",shift:"General 09:30–18:30",sat:true,emps:0,file:"",pair:""},
-accts:[{email:"demo@tech2globe.com",pw:"demo123",company:"Tech2Globe (tenant 0)",name:"Demo Admin",t:0}]};
+accts:[{email:"demo@tech2globe.com",pw:"demo123",company:"Tech2Globe (own workspace)",name:"Demo Admin",t:0,role:"S",demo:1,label:"Agency admin"},{email:"hr@tech2globe.com",pw:"demo123",company:"Tech2Globe (own workspace)",name:"Meera Iyer",t:0,role:"R",demo:1,label:"HR"},{email:"hod@tech2globe.com",pw:"demo123",company:"Tech2Globe (own workspace)",name:"Arjun Mehta",t:0,role:"D",demo:1,label:"HOD"},{email:"manager@tech2globe.com",pw:"demo123",company:"Tech2Globe (own workspace)",name:"Priya Nair",t:0,role:"M",demo:1,label:"Manager"},{email:"employee@tech2globe.com",pw:"demo123",company:"Tech2Globe (own workspace)",name:"Asha Rao",t:0,role:"E",demo:1,label:"Employee"},{email:"rahul@tech2globe.com",pw:"demo123",name:"Rahul Verma",t:null,plat:1,role:"T",demo:1,label:"T2G Super admin"},{email:"ananya@tech2globe.com",pw:"demo123",name:"Ananya Das",t:null,plat:1,role:"X",demo:1,label:"T2G Support"},{email:"kabir@tech2globe.com",pw:"demo123",name:"Kabir Shah",t:null,plat:1,role:"B",demo:1,label:"T2G Billing"}]};
 const PRICE=[25,50,80],inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"),
 dt=d=>{const x=new Date();x.setDate(x.getDate()+(d||0));return x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})};
 const FT=[["Web and biometric attendance","Leave, holidays, weekly offs","5 core reports and exports","Email support"],
@@ -235,7 +235,7 @@ pricing(){return `<div class="pub">${PN()}<h2 style="font-size:30px;letter-spaci
 <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:14px 0"><span><button class="b ${F.bill==="m"?"pr":""}" onclick="F.bill='m';show('pricing')">Monthly</button> <button class="b ${F.bill==="y"?"pr":""}" onclick="F.bill='y';show('pricing')">Annual, save 20%</button></span><label>Employees: <b id="ev">${F.emp}</b> <input type="range" min="10" max="500" value="${F.emp}" oninput="F.emp=+this.value;F.mon=Math.min(F.mon,F.emp);$('ev').textContent=F.emp;$('pd').innerHTML=pd()"></label></div><div id="pd">${pd()}</div>
 <h3 style="margin-top:22px">Questions</h3><details><summary>Do I need a card for the trial?</summary><p class="mu">No. The trial runs 14 days and we send an invoice before it ends.</p></details><details><summary>Which biometric devices work?</summary><p class="mu">Devices that connect to the bridge on your network, or that can push punches to our ingest API.</p></details><details><summary>Can I switch plans later?</summary><p class="mu">Yes. Upgrades apply immediately and downgrades apply at the next billing date.</p></details></div>`},
 signup(){return `<div class="pub">${PN()}<div class="card fm">${F.vs?`<h2>Check your email</h2><p class="mu">We sent a 6-digit code to ${F.tmp.email}. Demo code: 482913</p><label for="cd">Verification code</label><input id="cd" inputmode="numeric" maxlength="6"><div class="er" id="er"></div><button class="b pr lg" onclick="vf()">Verify and continue</button>`:`<h2>Start your 14-day free trial</h2><p class="mu">${PL[F.plan]} plan, ${F.emp} employees. You can change both later.</p><label for="co">Company name</label><input id="co"><label for="nm">Your name</label><input id="nm"><label for="em">Work email</label><input id="em" type="email"><label for="pw">Password (8+ characters)</label><input id="pw" type="password"><div class="er" id="er"></div><button class="b pr lg" onclick="su()">Create account</button><p class="mu">Already have an account? <button class="l" onclick="show('login')">Log in</button></p>`}</div></div>`},
-login(){return `<div class="pub">${PN()}<div class="card fm"><h2>Log in</h2><label for="le">Work email</label><input id="le" type="email"><label for="lp">Password</label><input id="lp" type="password"><div class="er" id="er"></div><button class="b pr lg" onclick="lg()">Log in</button> <button class="b lg" onclick="$('le').value='demo@tech2globe.com';$('lp').value='demo123'">Fill demo account</button><p><button class="l" onclick="$('er').textContent='Single sign-on is available on the Enterprise plan.'">Single sign-on</button> <button class="l" onclick="$('er').textContent='A reset link would be emailed here.'">Forgot password</button></p><p class="mu">New here? <button class="l" onclick="show('signup')">Start a free trial</button></p></div></div>`},
+login(){return `<div class="pub">${PN()}<div class="card fm"><h2>Log in</h2><label for="le">Work email</label><input id="le" type="email"><label for="lp">Password</label><input id="lp" type="password"><div class="er" id="er"></div><button class="b pr lg" onclick="lg()">Log in</button> <p><button class="l" onclick="$('er').textContent='Single sign-on is available on the Enterprise plan.'">Single sign-on</button> <button class="l" onclick="$('er').textContent='A reset link would be emailed here.'">Forgot password</button></p><h3 style="margin-top:14px">Demo logins (password demo123)</h3><p class="mu" style="margin:0 0 4px">Tech2Globe team</p>${F.accts.filter(a=>a.demo&&a.plat).map(a=>`<button class="b" style="margin:3px 3px 0 0" onclick="$('le').value='${a.email}';$('lp').value='demo123'">${a.label}</button>`).join("")}<p class="mu" style="margin:10px 0 4px">An agency (Tech2Globe own workspace)</p>${F.accts.filter(a=>a.demo&&!a.plat).map(a=>`<button class="b" style="margin:3px 3px 0 0" onclick="$('le').value='${a.email}';$('lp').value='demo123'">${a.label}</button>`).join("")}<p class="mu">New here? <button class="l" onclick="show('signup')">Start a free trial</button></p></div></div>`},
 checkout(){const q=quote(),tr=F.pay==="trial",M=["upi","card","net"];return `<div class="pub">${PN()}<h2 style="margin-top:10px">Review and start</h2><div class="grid"><div class="card"><h3>Order summary</h3><p><button class="b ${F.bill==="m"?"pr":""}" onclick="F.bill='m';show('checkout')">Monthly</button> <button class="b ${F.bill==="y"?"pr":""}" onclick="F.bill='y';show('checkout')">Annual, save 20%</button></p><div class="row"><span>${PL[F.plan]}: ${F.emp} employees × ${inr(q.per)}</span><span>${inr(q.raw)}</span></div>${q.raw<1500?`<div class="row"><span class="mu">Minimum monthly invoice</span><span>${inr(q.base)}</span></div>`:""}${F.snap?`<div class="row"><span>Snapshot: ${F.mon} employees</span><span>${inr(q.add)}</span></div>`:""}<div class="row"><span>${F.bill==="y"?"Billed yearly (12 months)":"Billed monthly"}</span><span>${inr(q.cyc)}</span></div><div class="row"><span>GST 18%</span><span>${inr(q.gst)}</span></div><div class="row"><b>Total per ${F.bill==="y"?"year":"month"}</b><b>${inr(q.tot)}</b></div><label>GSTIN (optional)<br><input value="${F.gst}" onchange="F.gst=this.value"></label>${F.snap?`<p class="mu">Snapshot needs employee consent and a data-processing agreement. We set these up in onboarding.</p>`:""}</div>
 <div class="card"><h3>Payment</h3><label><input type="radio" name="pm" ${tr?"checked":""} onchange="F.pay='trial';show('checkout')"> Start 14-day free trial. Due today ₹0, first invoice ${dt(14)}.</label><br><label><input type="radio" name="pm" ${tr?"":"checked"} onchange="F.pay='now';show('checkout')"> Pay now</label>${tr?`<p class="mu">No payment details needed for the trial.</p>`:`<p>${M.map(m=>`<button class="b ${F.pm===m?"pr":""}" onclick="F.pm='${m}';show('checkout')">${{upi:"UPI",card:"Card",net:"Net banking"}[m]}</button>`).join(" ")}</p>${F.pm==="upi"?'<input id="pf" placeholder="name@bank" aria-label="UPI ID">':F.pm==="card"?'<input id="pf" placeholder="Card number" aria-label="Card number"> <input placeholder="MM/YY" style="width:80px"> <input placeholder="CVV" style="width:70px">':'<select id="pf" aria-label="Bank"><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option></select>'}`}<div class="er" id="er"></div><button class="b pr lg" id="pb" onclick="pay()">${tr?"Start free trial":"Pay "+inr(q.tot)}</button><p class="mu">Payments are simulated in this prototype.</p></div></div></div>`},
 receipt(){const v=F.inv[F.inv.length-1],q=v.q;return `<div class="pub">${PN()}<div class="card fm" style="max-width:520px"><h2>${v.st==="Paid"?"Payment received":"Your trial has started"}</h2><p class="mu">${v.no} · ${v.date}</p><div class="row"><span>${v.plan}, ${v.emp} employees${v.snap?" + Snapshot":""}</span><span>${inr(q.cyc)}</span></div><div class="row"><span>GST 18%</span><span>${inr(q.gst)}</span></div><div class="row"><b>Total</b><b>${inr(q.tot)}</b></div><p><span class="chip s-${v.st==="Paid"?"P":"HD"}">${v.st==="Paid"?"Paid":"Due "+dt(14)}</span></p><button class="b pr lg" onclick="show('onboard')">Set up your workspace</button></div></div>`},
@@ -252,8 +252,8 @@ function su(){const v=id=>$(id).value.trim(),t={company:v("co"),name:v("nm"),ema
 if(!t.company||!t.name)return er("Enter your company and your name.");if(!/^\S+@\S+\.\S+$/.test(t.email))return er("Enter a valid work email.");if(t.pw.length<8)return er("Use a password with at least 8 characters.");if(F.accts.some(a=>a.email===t.email))return er("An account with this email exists. Log in instead.");F.tmp=t;F.vs=1;show("signup")}
 function vf(){if($("cd").value.trim()!=="482913")return er("That code doesn’t match. Check your email and try again.");const a={...F.tmp,t:null};F.accts.push(a);F.acct=a;show("checkout")}
 function lg(){const e=$("le").value.trim().toLowerCase(),p=$("lp").value,a=F.accts.find(x=>x.email===e&&x.pw===p);if(!a)return er("Email or password doesn’t match.");F.acct=a;openApp()}
-function openApp(){const a=F.acct;if(a.t==null)return show("checkout");S.t=a.t;S.v="dashboard";show("app")}
-function out(){F.acct=null;show("landing")}
+function openApp(){const a=F.acct;S.imp=false;S.og={};S.sk=null;S.q="";S.d2=null;if(a.plat){S.role=a.role;S.t=0;S.v="p_home";return show("app")}S.role=a.role||"S";if(a.t==null)return show("checkout");S.t=a.t;S.v="dashboard";show("app")}
+function out(){F.acct=null;S.imp=false;S.d2=null;show("landing")}
 function pay(){if(F.pay==="now"){const f1=$("pf").value;if(F.pm==="upi"&&!/@/.test(f1))return er("Enter a valid UPI ID, like name@bank.");if(F.pm==="card"&&f1.replace(/\D/g,"").length<12)return er("Enter a valid card number.")}
 const b=$("pb");b.disabled=true;b.textContent="Processing…";setTimeout(finish,1200)}
 function finish(){const q=quote(),a=F.acct;F.inv.push({no:"INV-2026-"+(1001+F.inv.length),date:dt(),plan:PL[F.plan],emp:F.emp,snap:F.snap,q,st:F.pay==="now"?"Paid":"Trial"});
@@ -273,7 +273,7 @@ return `<div class="hb"><div class="pub">${PN()}<div class="hero"><div>
 <div class="pub"><div class="stt"><div><b>18:30–03:30</b><span class="mu">Night shifts handled</span></div><div><b>Asia/Kolkata</b><span class="mu">Time zone built in</span></div><div><b>GST invoices</b><span class="mu">UPI and card billing</span></div><div><b>₹25</b><span class="mu">From, per employee a month</span></div></div>
 <div class="fes"><div class="fe"><b>Night shifts that just work</b><span class="mu">A shift starting at 18:30 owns every punch until the next morning, so nothing lands on the wrong day.</span></div><div class="fe"><b>Every status is explained</b><span class="mu">Employees and HR see exactly why a day is present, half day or incomplete, before payroll closes.</span></div><div class="fe"><b>Any biometric device</b><span class="mu">Install the bridge on your office network or push from the device. Unknown employee codes wait in a queue instead of vanishing.</span></div></div>
 <div class="band"><h2>See your own attendance data in minutes.</h2><p style="opacity:.75">Set up in an afternoon. Cancel any time.</p><button class="b pr lg" onclick="show('signup')">Start 14-day free trial</button></div>
-<div class="ftr"><span>© 2026 Tech2Globe. Prototype with placeholder prices.</span><span>Privacy · Security · Contact</span></div></div>`};
+<div class="ftr"><span>© 2026 Tech2Globe. Prototype with placeholder prices.</span><span>Privacy · Security · Contact · <a href="#" onclick="event.preventDefault();show('login')">Tech2Globe team sign-in</a></span></div></div>`};
 /* ===== HRMS module (timesheets) mirrored from Workroom menu + installed modules ===== */
 document.head.insertAdjacentHTML("beforeend","<style>aside small.gh{margin:8px 10px 2px;font-size:11px;color:#51608a}.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.tabs button{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acs);color:var(--ac);border-color:var(--ac);font-weight:600}.bc{color:var(--mu);font-size:12.5px;margin-bottom:8px}.bc code{background:var(--bg);padding:1px 5px;border-radius:4px}.rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}</style>");
 const MODS=[["timesheets","Timesheet Attendance Management","Attendance, leave, shifts, approvals, reports, API","People (core)","1.1.8"],["hr_profile","HR Records","Org chart, records, onboarding, contracts, resignation","People + Records",""],["recruitment","Recruitment","Campaigns, candidates, interviews, public portal","Hire",""],["assets","Asset Management","Allocation, depreciation, broken","Assets add-on",""],["prchat","Perfex CRM Powerful Chat","Staff chat","Dropped: use Slack or Teams",""],["goals","Goals","Staff goals and widget","Folds into Performance",""],["surveys","Surveys","Staff surveys","Add-on candidate",""],["exports","CSV Export Manager","CSV exports","Platform export service",""],["menu_setup","Menu Setup","Menu customisation","Replaced by entitlements",""],["theme_style","Theme Style","Theme tweaks","Replaced by branding tokens",""],["ultimate_orange_theme","Ultimate Orange Theme","Primary UI skin","Replaced by design system",""]];
@@ -349,67 +349,209 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.dd){S.dd=null;nav
 /* ===== Sidebar (in addition to the top bar) ===== */
 document.head.insertAdjacentHTML("beforeend","<style>.app{grid-template-columns:252px minmax(0,1fr);grid-template-rows:auto 1fr}aside{grid-column:1/-1}#sb{background:var(--pn);border-right:1px solid var(--ln);padding:14px 10px 20px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;align-self:start}.sh{font:600 11px Sora,sans-serif;color:var(--mu);margin:16px 10px 4px}.sg{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:600 13px Sora,sans-serif;padding:8px 10px;border-radius:9px;cursor:pointer}.sg:hover{background:var(--bg)}.si{display:block;width:100%;text-align:left;border:0;background:none;color:var(--mu);padding:6px 10px 6px 24px;border-radius:8px;font:inherit;cursor:pointer}.si.s0{padding-left:10px;color:var(--ink)}.si:hover{background:var(--bg);color:var(--ink)}.si.on{background:var(--acs);color:var(--ac);font-weight:600}@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}#sb{display:none}}</style>");
 
-/* ===== greytHR-style nested sidebar: HRMS > folders > sub-folders ===== */
+/* ===== Workroom-style sidebar: every module is a folder with ↳ children ===== */
 document.head.insertAdjacentHTML("beforeend",`<style>
-#sb{padding:10px 8px 20px;background:var(--pn)}
-#sb .sh{font:600 11px Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:18px 12px 6px}
-#sb .fr{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:500 14px/1.3 inherit;font-family:inherit;padding:11px 12px;border-radius:8px;cursor:pointer;text-align:left}
+#sb{--tl:#14b8a6;padding:12px 10px 24px;background:var(--pn)}
+#sb button{font-family:inherit}
+#sb .fr{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left;margin:2px 0}
 #sb .fr:hover{background:var(--bg)}
-#sb .fr.open{font-weight:600}
-#sb .fr.has{color:var(--ac)}
-#sb .fr svg{width:16px;height:16px;flex:none;color:var(--mu);transition:transform .18s ease}
-#sb .fr.open svg{transform:rotate(180deg)}
-#sb .fr.sub{font-size:13px;padding:8px 10px}
-#sb .ch{margin:0 0 4px 18px;padding-left:8px;border-left:1px solid var(--ln)}
-#sb .ch .ch{margin-left:12px}
-#sb .lf{display:block;width:100%;text-align:left;border:0;background:none;color:var(--mu);padding:7px 10px;border-radius:8px;font:13px/1.35 inherit;font-family:inherit;cursor:pointer}
+#sb .fr .ic{width:20px;height:20px;flex:none;color:var(--tl)}
+#sb .fr .tx{flex:1}
+#sb .fr .cv{width:16px;height:16px;flex:none;color:var(--mu);transition:transform .18s ease}
+#sb .fr.open .cv{transform:rotate(180deg)}
+#sb .fr.t0.open,#sb .fr.t0.has,#sb .lf.t0.on{background:color-mix(in srgb,var(--tl) 16%,transparent);color:var(--ink)}
+#sb .fr.t0.open::before,#sb .fr.t0.has::before,#sb .lf.t0.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--tl)}
+#sb .lf.t0{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left;margin:2px 0}
+#sb .lf.t0:hover{background:var(--bg)}
+#sb .lf.t0 .ic{width:20px;height:20px;color:var(--tl)}
+#sb .ch{margin:2px 0 6px 22px;padding-left:6px;border-left:1px solid var(--ln)}
+#sb .ch .ch{margin-left:14px}
+#sb .lf{display:block;width:100%;text-align:left;border:0;background:none;color:var(--mu);padding:8px 10px;border-radius:8px;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer}
+#sb .lf::before{content:"\\21B3";margin-right:6px}
+#sb .lf.t0::before{content:none}
 #sb .lf:hover{background:var(--bg);color:var(--ink)}
-#sb .lf.on{background:var(--acs);color:var(--ac);font-weight:600}
-#sb .lf.top{color:var(--ink);font-size:14px;font-weight:500;padding:11px 12px}
-#sb .lf.top.on{color:var(--ac)}
+#sb .lf.on:not(.t0){color:var(--tl)}
+#sb .fr.sub{font-size:14px;color:var(--mu);padding:8px 10px;gap:6px;margin:0}
+#sb .fr.sub .tx::before{content:"\\21B3";margin-right:6px}
+#sb .fr.sub.open,#sb .fr.sub.has{color:var(--ink)}
 </style>`);
-const CHEV='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
-const LF=(n,v)=>({n,v}),FD=(n,c)=>({n,c});
-const TREE=[
- LF("Home","dashboard"),
- FD("Attendance",[LF("Attendance Info","attendance"),LF("Regularization & Permission","h_reg"),LF("Biometric Attendance","biometric"),LF("Check Employee Attendance","h_chk"),LF("Regularization Approvals","approvals"),LF("Attendance Engine lab","engine")]),
- FD("Leave",[LF("Leave apply","leave"),LF("Leave Balance","h_bal"),LF("Holiday Calendar","h_hol"),LF("Manage Saturday","h_sat"),LF("Manage Earned Leave","h_el")]),
- FD("Shift",[LF("Shiftwork","h_sw"),LF("Shift Management","h_sm"),LF("Shift Type","h_st")]),
- FD("Optional",[LF("Route management","h_route"),LF("Workplace management","h_wp")]),
+const CHEV='<svg class="cv" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
+const ICO={
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ file:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3M15 13h3M6 17c.5-1.5 1.7-2 3-2s2.5.5 3 2"/>',
+ userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+ monitor:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gears:'<circle cx="8" cy="8" r="3"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2"/><circle cx="17" cy="17" r="3"/><path d="M17 12v2M17 20v2M12 17h2M20 17h2"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',menu:'<path d="M4 6h16M4 12h10M4 18h16"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',dl:'<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',
+ bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const LF=(n,v,r)=>({n,v,r}),FD=(n,c)=>({n,c});
+const RN={E:"Employee",M:"Manager",D:"HOD",R:"HR",S:"Agency admin",T:"T2G Super admin",X:"T2G Support",B:"T2G Billing"};
+/* r = roles that can see the item: E employee, M manager, D HOD, R HR, S super admin */
+const HR_KIDS=[
+ FD("Attendance",[LF("Attendance Info","attendance"),LF("Regularization & Permission","h_reg"),LF("Biometric Attendance","biometric","RS"),LF("Check Employee Attendance","h_chk","MDRS"),LF("Regularization Approvals","approvals","MDRS"),LF("Attendance Engine lab","engine","RS")]),
+ FD("Leave",[LF("Leave apply","leave"),LF("Leave Balance","h_bal"),LF("Holiday Calendar","h_hol"),LF("Manage Saturday","h_sat","DRS"),LF("Manage Earned Leave","h_el","RS")]),
+ FD("Shift",[LF("Shiftwork","h_sw","MDRS"),LF("Shift Management","h_sm","DRS"),LF("Shift Type","h_st","RS")]),
+ FD("Optional",[LF("Route management","h_route","RS"),LF("Workplace management","h_wp","RS")]),
  FD("Reports",[
-   FD("Attendance",[LF("Attendance report","h_rep"),LF("Working hours","h_rep"),LF("Check-in/out progress","h_rep"),LF("History check-in/out","h_rep")]),
-   FD("Leave",[LF("Report of leave","h_rep"),LF("Leave by department","h_rep"),LF("Annual leave","h_rep")]),
-   FD("Summary",[LF("General summation","h_rep"),LF("HR is working","h_rep"),LF("Manage requisition","h_rep")])]),
+   FD("Attendance",[LF("Attendance report","h_rep","MDRS"),LF("Working hours","h_rep","MDRS"),LF("Check-in/out progress","h_rep","MDRS"),LF("History check-in/out","h_rep","MDRS")]),
+   FD("Leave",[LF("Report of leave","h_rep","MDRS"),LF("Leave by department","h_rep","MDRS"),LF("Annual leave","h_rep","DRS")]),
+   FD("Summary",[LF("General summation","h_rep","DRS"),LF("HR is working","h_rep","RS"),LF("Manage requisition","h_rep","MDRS")])]),
  FD("Settings",[
-   FD("Leave & days off",[LF("Manage leave","h_set"),LF("Manage day off","h_set"),LF("Type of leave","h_set")]),
-   FD("Attendance rules",[LF("Timekeeping settings","h_set"),LF("Default settings","h_set"),LF("Valid IP","h_set")]),
-   FD("Workflow & access",[LF("Approval process","h_set"),LF("Permission","h_set")]),
-   FD("Data & API",[LF("Reset data","h_set"),LF("API integration","h_set")])])
+   FD("Leave & days off",[LF("Manage leave","h_set","RS"),LF("Manage day off","h_set","RS"),LF("Type of leave","h_set","RS")]),
+   FD("Attendance rules",[LF("Timekeeping settings","h_set","RS"),LF("Default settings","h_set","RS"),LF("Valid IP","h_set","RS")]),
+   FD("Workflow & access",[LF("Approval process","h_set","RS"),LF("Permission","h_set","RS")]),
+   FD("Data & API",[LF("Reset data","h_set","RS"),LF("API integration","h_set","RS")])])];
+const K=(n,v,r)=>LF(n,v,r);
+const TOP=[
+ {n:"HRMS",ic:"users",gate:"timesheets",c:HR_KIDS},
+ {n:"HR Records",ic:"file",v:"records",c:[K("dashboard","records","DRS"),K("Company policies","records"),K("Announcement","records"),K("Job descriptions","records","MDRS"),K("Org chart","records"),K("Onboarding","records","RS"),K("HR records","records","DRS"),K("Training","records"),K("Contracts","records","RS"),K("Dependants","records"),K("Layoff checklist","records","RS"),K("Q&A","records"),K("Reports","records","DRS"),K("Settings","records","RS")]},
+ {n:"Recruitment",ic:"userplus",v:"recruit",c:[K("dashboard","recruit","DRS"),K("Campaign","recruit","DRS"),K("Candidate profile","recruit","DRS"),K("Schedule Interview","recruit","DRS"),K("Recruitment channels","recruit","RS"),K("Recruitment Portal","recruit","RS"),K("Setting","recruit","RS")]},
+ {n:"Performance",ic:"chart",v:"perf",c:[K("HR Reports","perf","DRS"),K("Timesheet Report","perf","MDRS"),K("PEDMA","perf")]},
+ {n:"Manage PEDMA",ic:"bars",v:"pedma",c:[K("Dashboard","pedma","MDRS"),K("Evaluation","pedma","MDRS"),K("Manage KRA","pedma","MDRS")]},
+ {n:"Snapshot",ic:"monitor",v:"snap",c:[K("Dashboard","snap"),K("Monitoring","snap","MDRS"),K("Report","snap","MDRS")]},
+ {n:"IT Assets",ic:"bank",v:"assets",c:[K("dashboard","assets","MDRS"),K("Assets","assets","MDRS"),K("Allocation","assets","MDRS"),K("Revoke","assets","DRS"),K("Depreciation","assets","RS"),K("Broken","assets","MDRS"),K("Setting","assets","S")]},
+ {n:"Utilities",ic:"gears",c:[K("Media","util"),K("Bulk PDF Export","util","RS"),K("Calendar","util"),K("Announcements","util"),K("Activity Log","util","RS"),K("Ticket Pipe Log","util","S")]},
+ {n:"Setup",ic:"cog",c:[K("Staff","setup","RS"),K("Roles & access","roles","S"),K("Installed modules","modules","S"),K("Email templates","setup","RS"),K("Custom fields","setup","RS"),K("GDPR","setup","S"),K("Branding","setup","S"),K("Settings","setup","RS"),K("Billing","billing","S"),K("Help","help")]}
 ];
+const PTOP=[
+ {n:"Overview",ic:"chart",v:"p_home",r:"TXB"},
+ {n:"Agencies",ic:"users",v:"p_ag",c:[K("All agencies","p_ag","TX"),K("Signup requests","p_req","TX")]},
+ {n:"Plans & modules",ic:"bars",v:"p_plans",r:"TB"},
+ {n:"Invoices & payments",ic:"file",v:"p_bill",r:"TB"},
+ {n:"Support tickets",ic:"userplus",v:"p_sup",r:"TX"},
+ {n:"Platform team",ic:"shield",c:[K("Tech2Globe users","p_team","T"),K("Audit log","p_audit","T")]}
+];
+const VC={},VR={};(function w(n){if(n.c)n.c.forEach(w);else if(n.v){VC[n.v]=(VC[n.v]||0)+1;VR[n.v]=(VR[n.v]||"")+(n.r||"EMDRS")}})({c:TOP.concat(PTOP)});
+const isP=()=>"TXB".includes(S.role);
+const tops=()=>isP()?PTOP:TOP;
+const can=v=>isP()?(v==="profile"||v==="suggest"||(VR[v]!==undefined&&VR[v].includes(S.role))):(VR[v]===undefined||VR[v].includes(S.role));
+S.role="S";S.q="";S.d2=null;S.ci=null;S.sbOff=false;
+const mq=n=>!S.q||(n.c?n.c.some(mq):n.n.toLowerCase().includes(S.q.toLowerCase()));
+const bdg=n=>n.v==="approvals"&&pending()>0?`<i class="pill">${pending()}</i>`:(n.v==="p_req"&&S.sig&&S.sig.length?`<i class="pill">${S.sig.length}</i>`:"");
+const shared=v=>VC[v]>1;
 const hide=v=>v==="h_route"&&!S.fl.route||v==="h_wp"&&!S.fl.wp;
+const vis=(n,r)=>{r=r||S.role;return n.c?n.c.some(x=>vis(x,r)):((n.r||"EMDRS").includes(r)&&!hide(n.v))};
 const kids=(n,p)=>(n.c||[]).map(x=>({...x,k:p+"/"+x.n}));
 S.og={};S.sk=null;
-const shared=v=>v==="h_rep"||v==="h_set";
-const hasView=(n,v)=>n.c?n.c.some(x=>hasView(x,v)):(n.v===v);
 const isOn=(n,k)=>n.v===S.v&&(!shared(n.v)||S.sk===k);
 const hasOn=(n,k)=>n.c?kids(n,k).some(x=>hasOn(x,x.k)):isOn(n,k);
 const isOpen=(n,k)=>S.og[k]===undefined?hasOn(n,k):S.og[k];
+const q=s=>s.replace(/'/g,"\\'");
 function sg(k,cur){S.og[k]=!(S.og[k]===undefined?cur:S.og[k]);sb()}
-function gk(k,v){S.sk=k;go(v)}
-const go1=go;go=function(v){if(!shared(v))S.sk=null;go1(v)};
+let pend=null;
+function gk(k,v){pend=k;go(v)}
+const go1=go;go=function(v){S.sk=pend;pend=null;S.d2=null;go1(v)};
 function sb(){let el=$("sb");if(!el){el=document.createElement("nav");el.id="sb";el.setAttribute("aria-label","Sidebar");$("nav").insertAdjacentElement("afterend",el)}
-const lock=v=>{const m=MOD.find(x=>x.id===v);return m&&!av(m)?" 🔒":""};
+const lock=v=>{const m=v&&MOD.find(x=>x.id===v);return m&&!av(m)?" 🔒":""};
 const rnd=(n,k,d)=>{
- if(n.c){const kk=kids(n,k).filter(x=>!(x.v&&hide(x.v)));if(!kk.length)return"";const o=isOpen(n,k),on=hasOn(n,k);
-  return `<button class="fr ${d?"sub":""} ${o?"open":""} ${on&&!o?"has":""}" aria-expanded="${o}" onclick="sg('${k.replace(/'/g,"\\'")}',${on})"><span>${n.n}</span>${CHEV}</button>`+(o?`<div class="ch">${kk.map(x=>rnd(x,x.k,d+1)).join("")}</div>`:"")}
- if(hide(n.v))return"";
- const top=d===0;
- return `<button class="lf ${top?"top":""} ${isOn(n,k)?"on":""}" onclick="gk('${k.replace(/'/g,"\\'")}','${n.v}')">${n.n}${lock(n.v)}</button>`};
-let h='';
-h+=TREE.filter((_,i)=>i===0).map(n=>rnd(n,"/"+n.n,0)).join("");
-if(S.mods.timesheets){h+='<div class="sh">HRMS</div>'+TREE.slice(1).map(n=>rnd(n,"/"+n.n,0)).join("")}
-h+='<div class="sh">Modules</div>'+[["records","HR records"],["recruit","Recruitment"],["perf","Performance"],["snap","Snapshot"],["assets","Assets"]].map(a=>`<button class="lf top ${S.v===a[0]?"on":""}" onclick="go('${a[0]}')">${a[1]}${lock(a[0])}</button>`).join("")+'<div class="sh">Account</div>'+`<button class="lf top ${S.v==="modules"?"on":""}" onclick="go('modules')">Installed modules</button><button class="lf top ${S.v==="billing"?"on":""}" onclick="go('billing')">Billing</button>`;
-h+=`<div class="card" style="margin:16px 4px 0;padding:12px"><b>${PL[TEN[S.t].p]} plan</b><br><span class="mu">${TEN[S.t].e} employees</span></div>`;el.innerHTML=h}
+ if(n.c){const kk=kids(n,k).filter(x=>vis(x)&&mq(x));if(!kk.length)return"";const o=S.q?true:isOpen(n,k),on=hasOn(n,k);
+  const cls=d===0?"t0":"sub";
+  return `<button class="fr ${cls} ${o?"open":""} ${on&&!o?"has":""}" aria-expanded="${o}" onclick="sg('${q(k)}',${on})">${d===0?ic(n.ic):""}<span class="tx">${n.n}${lock(n.v)}</span>${CHEV}</button>`+(o?`<div class="ch">${kk.map(x=>rnd(x,x.k,d+1)).join("")}</div>`:"")}
+ if(!vis(n))return"";
+ if(d===0)return `<button class="lf t0 ${isOn(n,k)?"on":""}" onclick="gk('${q(k)}','${n.v}')">${ic(n.ic)}<span class="tx">${n.n}${lock(n.v)}</span></button>`;
+ return `<button class="lf ${isOn(n,k)?"on":""}" onclick="gk('${q(k)}','${n.v}')">${n.n}${bdg(n)}</button>`};
+const fq=document.activeElement&&document.activeElement.id==="sq";el.innerHTML=`<input id="sq" class="sq" value="${S.q.replace(/"/g,"&quot;")}" placeholder="Search menu" aria-label="Search menu" oninput="S.q=this.value;sb()">`+tops().filter(n=>(!n.gate||S.mods[n.gate])&&vis(n)&&mq(n)).map(n=>rnd(n,"/"+n.n,0)).join("");if(fq){const i=$("sq");i.focus();i.setSelectionRange(999,999)}rolebar()}
+const RD={
+E:{who:"Asha Rao",sub:"Engineering",can:["Punch in/out and see your own attendance calendar","Apply leave and see your own balance","Raise regularization and permission requests","Your PEDMA goals and Snapshot dashboard"],flow:"You raise a request, your Manager approves it, HR records it in the balance."},
+M:{who:"Priya Nair",sub:"Engineering · Manager",can:["Approve regularization and leave for your department only","Allot shifts and tasks to your team","Review team PEDMA, Snapshot monitoring and timesheet reports","Request and allocate assets for your team"],flow:"Employee raises, you approve, then it goes to HOD or HR if it needs a second step."},
+D:{who:"Arjun Mehta",sub:"Engineering · HOD",can:["Everything a Manager does, across every team in your department","Department reports, shift management and Saturday rules","Interview feedback and campaigns in Recruitment for your department","Revoke and report broken assets"],flow:"Manager approves, you give final approval on longer leave and department exceptions."},
+R:{who:"Meera Iyer",sub:"HR",can:["Every module: attendance, leave, shifts, reports, settings, HR records","Create candidates, run interviews, offers and onboarding","Biometric, earned leave, holidays and approval process","Not available: billing, role assignment, installed modules"],flow:"You are the last step: approved requests are posted to balances and payroll inputs."},
+S:{who:"Demo Admin",sub:"Super admin",can:["Everything HR can do, in every department","Roles & access: assign roles to people","Installed modules and Billing for the whole tenant","Override any approval and run the final audit"],flow:"You set who can approve what; you can step in at any stage."}};
+S.users=[["Asha Rao","Engineering","E"],["Priya Nair","Engineering","M"],["Arjun Mehta","Engineering","D"],["Meera Iyer","HR","R"],["Demo Admin","All","S"]];
+S.cand=[["Kiran Rao","Backend Engineer","Engineering","Interview"],["Sana Ali","Sales Executive","Sales","Offer"]];
+const vd=V.dashboard;
+V.dashboard=()=>{const r=RD[S.role];return `<div class="card"><h3>Signed in as ${r.who} · ${RN[S.role]} (${r.sub})</h3><ul class="tr">${r.can.map(x=>`<li>${x}</li>`).join("")}</ul><p class="mu"><b>Approval flow:</b> ${r.flow}</p></div>`+vd()};
+V.roles=()=>{const cols=["E","M","D","R","S"],rows=[...HR_KIDS.filter(x=>x.n!=="Optional").map(x=>["HRMS › "+x.n,x]),...TOP.slice(1).map(x=>[x.n,x])];
+const mx=tb(["Area",...cols.map(c=>RN[c])],rows.map(r=>[r[0],...cols.map(c=>vis(r[1],c)?'<span class="ok">✓</span>':'<span class="mu">–</span>')]));
+const us=tb(["Person","Department","Role"],S.users.map((u,i)=>[u[0],u[1],`<select onchange="S.users[${i}][2]=this.value;F.accts.forEach(a=>{if(a.name==='${u[0]}')a.role=this.value});draw()">${cols.map(c=>`<option value="${c}" ${c===u[2]?"selected":""}>${RN[c]}</option>`).join("")}</select>`]));
+return `<h2>Roles & access</h2><p class="mu">Only an Agency admin sees this. Each person sees the modules their role allows when they log in with their own email.</p><div class="card"><h3>Invite a sub-login</h3><div class="top"><input id="in" placeholder="Name"><input id="ie" type="email" placeholder="Work email"><input id="id" placeholder="Department"><select id="ir">${["R","D","M","E"].map(c=>`<option value="${c}">${RN[c]}</option>`).join("")}</select><button class="b pr" onclick="inviteSub()">Send invite</button></div><p class="mu">They log in with their own email and see only what their role allows.</p></div><div class="card"><h3>Assign roles</h3>${us}</div><div class="card"><h3>What each role can open</h3>${mx}</div>`};
+V.recruit=()=>{const w="RS".includes(S.role),rows=S.cand.filter(c=>S.role!=="D"||c[2]==="Engineering");
+const f=w?`<div class="card"><h3>Add candidate</h3><div class="top"><input id="cn" placeholder="Candidate name"><input id="cp" placeholder="Position"><select id="cd"><option>Engineering</option><option>Sales</option><option>Operations</option><option>Finance</option></select><button class="b pr" onclick="addC()">Add candidate</button></div></div>`:`<p class="mu">HOD view: candidates and interviews for your department, with feedback.</p>`;
+return `<h2>Recruitment</h2><p class="mu">Campaigns, candidates, interviews and offers.</p>${f}<div class="card"><h3>Candidates</h3>${tb(["Name","Position","Department","Stage"],rows)}</div>`};
+function inviteSub(){const n=$("in").value.trim(),e=$("ie").value.trim().toLowerCase();if(!n||!/^\S+@\S+\.\S+$/.test(e))return toast("Enter a name and a valid email");if(F.accts.some(a=>a.email===e))return toast("That email already has a login");const r=$("ir").value;F.accts.push({email:e,pw:"welcome123",name:n,role:r,t:S.t,company:TEN[S.t].n});S.users.push([n,$("id").value||"—",r]);toast("Invite sent. Temporary password: welcome123");draw()}
+function addC(){const n=$("cn").value.trim();if(!n)return;S.cand.push([n,$("cp").value||"Open role",$("cd").value,"Applied"]);draw()}
+["roles","Roles & access","pedma","Manage PEDMA","util","Utilities","setup","Setup","profile","My profile","suggest","Suggestion box"].forEach((x,i,a)=>{if(i%2===0)MOD.push(x==="pedma"?{id:"pedma",nm:"Manage PEDMA",min:2,ctx:"Manage PEDMA",ent:"kra_sets, evaluations",dep:["org","approvals"],pri:"P2",src:"PEDMA"}:{id:x,nm:a[i+1],min:0,core:1})});
+const gen=()=>{const t=S.sk?S.sk.split("/").pop():"Screen";return `<h2>${t}</h2><p class="mu">Placeholder screen for this menu item. It plugs into the SaaS here.</p>`};
+V.util=gen;V.setup=gen;
+V.profile=()=>{const r=RD[S.role];return `<h2>My profile</h2><div class="card"><div class="row"><span>Name</span><b>${r.who}</b></div><div class="row"><span>Role</span><b>${RN[S.role]}</b></div><div class="row"><span>Department</span><b>${r.sub}</b></div><div class="row"><span>Shift</span><b>Day · 09:30–18:30</b></div></div>`};
+V.suggest=()=>`<h2>Suggestion box</h2><p class="mu">Tell HR what would make work better. It is sent without your name if you tick anonymous.</p><div class="card"><textarea id="sg" rows="5" style="width:100%" placeholder="Your suggestion"></textarea><p><label><input type="checkbox"> Send anonymously</label></p><button class="b pr" onclick="if($('sg').value.trim()){$('sg').value='';toast('Suggestion sent to HR')}">Send</button></div>`;
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const draw0=draw;draw=function(){draw0();if(isP()&&can(S.v)&&V[S.v])$("mn").innerHTML=V[S.v]();const ap=$("ap");if(ap)ap.classList.toggle("nosb",!!S.sbOff);
+ if(!can(S.v))$("mn").innerHTML=hdr()+`<h2>No access</h2><p class="mu">The ${RN[S.role]} role can't open this screen. Ask your Agency admin if you need access.</p>`;
+ else if(S.sk&&$("mn"))$("mn").insertAdjacentHTML("afterbegin",`<div class="mu" style="margin-bottom:6px">${S.sk.slice(1).split("/").join(" › ")}</div>`)};
+RD.S={who:"Agency Admin",sub:"Agency owner",can:["Invite sub-logins (HR, HOD, Manager, Employee) and assign their roles","Everything HR can do, across all departments","Your plan, installed modules and Tech2Globe invoices","Raise support tickets to Tech2Globe"],flow:"Tech2Globe provides the workspace to you; you provide access to your own people."};
+RD.T={who:"Rahul Verma",sub:"Tech2Globe",can:["Approve agency signups and provision workspaces","Set plans, modules and add-ons per agency","View as any agency (every entry is logged)","Manage Tech2Globe staff and read the audit log"],flow:"You provide the product to agencies and decide who gets in."};
+RD.X={who:"Ananya Das",sub:"Tech2Globe Support",can:["Receive and resolve agency tickets","View as an agency to reproduce a problem (logged)","See agencies and signup requests, read-only"],flow:"Agencies raise tickets to you; you fix or escalate to Super admin."};
+RD.B={who:"Kabir Shah",sub:"Tech2Globe Billing",can:["Receive agency payments (UPI, card) and mark invoices paid","Change an agency's plan for invoicing","See plans and entitlements, read-only"],flow:"Agencies pay you; you reconcile and issue GST invoices."};
+S.sig=[["Orion Retail","Professional",120,"Pune"],["Zenith Pharma","Starter",40,"Hyderabad"]];
+S.tk=[["#101","Nimbus Logistics","Biometric device offline at Pune","Open"],["#102","Kaveri Textiles","Need 20 extra seats","Open"]];
+S.pt=[["Rahul Verma","T"],["Ananya Das","X"],["Kabir Shah","B"]];S.aud=[];S.paid={};
+const PR=[25,40,60];
+TEN.forEach(t=>t.st="Active");TEN[0].n="Tech2Globe (own workspace)";
+const aud=a=>S.aud.unshift([new Date().toLocaleTimeString("en-IN"),RN[S.imp?S.base:S.role],a]);
+const NT={E:["Your regularization for 12 Nov was approved","Leave balance updated: EL 14 days"],M:["2 regularization requests need your approval","Shift roster for next week is due"],D:["1 leave over 3 days awaits final approval","Interview feedback pending for Backend Engineer"],R:["Biometric: 3 unmapped employee codes","2 new candidates applied via portal","Earned leave accrual is ready to post"],S:["Invoice from Tech2Globe for November","Ticket #101 updated by support","3 unmapped biometric codes"],T:["2 agency signup requests","Ticket #102 escalated"],X:["2 open tickets"],B:["1 invoice is overdue"]};
+const cit=()=>{const s=Math.floor((Date.now()-S.ci)/1000);return[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":")};
+function tci(){S.ci=S.ci?null:Date.now();S.d2=null;rolebar();toast(S.ci?"Checked in":"Checked out")}
+function dd2(k){S.d2=S.d2===k?null:k;rolebar()}
+function nv2(v){S.d2=null;go(v)}
+function setRole(r){S.imp=false;S.role=r;S.og={};S.sk=null;S.d2=null;if(!can(S.v))S.v=isP()?"p_home":"dashboard";draw()}
+function viewAs(i){S.imp=true;S.base=S.role;S.t=i;S.role="S";S.og={};S.v="dashboard";aud("Viewed as "+TEN[i].n);draw()}
+function exitImp(){aud("Left "+TEN[S.t].n);S.imp=false;S.role=S.base;S.v="p_ag";draw()}
+function appr(i,ok){const s=S.sig.splice(i,1)[0];if(ok){TEN.push({n:s[0],p:["Starter","Professional","Enterprise"].indexOf(s[1]),e:s[2],st:"Active"});aud("Approved and provisioned "+s[0]);toast(s[0]+" provisioned; invite sent to its Agency admin")}else aud("Rejected "+s[0]);draw()}
+function nv2(v){S.d2=null;go(v==="dashboard"&&isP()?"p_home":v)}
+setInterval(()=>{const b=$("ci");if(b&&S.ci)b.textContent="Check out · "+cit()},1000);
+document.addEventListener("click",e=>{if(S.d2&&!e.target.closest(".dw")){S.d2=null;rolebar()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.d2){S.d2=null;rolebar()}});
+document.head.insertAdjacentHTML("beforeend",`<style>
+#nav{padding:0;position:sticky;top:0;z-index:30;display:block!important;border:0}
+.tb2{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:#141c3f;color:#fff}
+.tb2 button,.tb2 select,.tb2 a{font:inherit}
+.tb2 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb2 .ib{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer}
+.tb2 .ib:hover{background:rgba(255,255,255,.1)}
+.tb2 .lg2{font:700 16px Sora,sans-serif;cursor:pointer;margin-right:6px}
+.tb2 .pt{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb2 .ci{border:0;border-radius:8px;padding:8px 16px;font-weight:700;color:#fff;background:#2fbf2f;cursor:pointer}.tb2 .ci.on{background:#e0592a}
+.tb2 .lk2{display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.tb2 select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 8px}.tb2 select option{color:#000}
+.tb2 .bg{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:#e0592a;color:#fff;font:700 10px/17px sans-serif;text-align:center;font-style:normal}
+.tb2 .avb{width:38px;height:38px;border-radius:50%;border:0;background:#dfe6f3;color:#141c3f;font-weight:700;cursor:pointer}
+.dw{position:relative}
+.dp{position:absolute;right:0;top:46px;min-width:230px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px;z-index:50}
+.dp button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}.dp button:hover{background:var(--bg)}
+.dp .hd{padding:8px 12px;border-bottom:1px solid var(--ln);margin-bottom:4px}.dp .nt{padding:8px 12px;border-bottom:1px dashed var(--ln);font-size:13px}.dp .nt:last-child{border:0}
+#sb .sq{width:100%;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg)}
+#sb .pill{margin-left:auto;background:#e0592a;color:#fff;border-radius:9px;padding:0 7px;font:700 11px/18px sans-serif;font-style:normal;float:right}
+.app.nosb{grid-template-columns:minmax(0,1fr)}.app.nosb #sb{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#141c3f;color:#fff;padding:10px 18px;border-radius:10px;z-index:99}
+@media(max-width:780px){.tb2 .lk2,.tb2 .pt{display:none}}
+</style>`);
+const pb=(t,fn,ok)=>ok?`<button class="b" onclick="${fn}">${t}</button>`:`<span class="mu">read-only</span>`;
+V.p_home=()=>{const act=TEN.filter(t=>t.st==="Active"),mrr=act.reduce((s,t)=>s+t.e*PR[t.p],0),due=TEN.filter(t=>!S.paid[t.n]&&t!==TEN[0]).length;
+const fl=[["1","Agency signs up and picks a plan","Agency","T2G Super admin","Signup requests"],["2","Tenant is provisioned with plan and modules","T2G Super admin","Agency admin","Plans & modules"],["3","Agency admin invites sub-logins","Agency admin","HR, HOD, Manager, Employee","Roles & access"],["4","Employee raises, Manager and HOD approve, HR posts","Employee","Manager, HOD, HR","Approvals"],["5","Agency pays its monthly invoice","Agency admin","T2G Billing","Invoices & payments"],["6","Agency raises a ticket; support may view as agency (logged)","Agency admin","T2G Support","Support tickets"]];
+return `<h2>Tech2Globe console</h2><p class="mu">You provide Workroom to agencies. Each agency provides access to its own people.</p><div class="kpis"><div class="kpi"><b>${act.length}</b>Active agencies</div><div class="kpi"><b>${S.sig.length}</b>Signup requests</div><div class="kpi"><b>${inr(mrr)}</b>Monthly recurring</div><div class="kpi"><b>${S.tk.filter(t=>t[3]==="Open").length}</b>Open tickets</div><div class="kpi"><b>${due}</b>Invoices due</div></div><div class="card"><h3>Who provides and who receives</h3>${tb(["#","Step","Provides","Receives","Where"],fl)}</div>`};
+V.p_ag=()=>`<h2>Agencies</h2><p class="mu">Each row is one customer workspace.</p><div class="card">${tb(["Agency","Plan","Employees","Monthly","Status","Actions"],TEN.map((t,i)=>[t.n,"TB".includes(S.role)?`<select onchange="TEN[${i}].p=+this.value;aud('Changed plan of ${t.n}');draw()">${PL.map((x,k)=>`<option value="${k}" ${k===t.p?"selected":""}>${x}</option>`).join("")}</select>`:PL[t.p],t.e,inr(t.e*PR[t.p]),`<span class="chip ${t.st==="Active"?"s-P":"s-AB"}">${t.st}</span>`,("TX".includes(S.role)?`<button class="b pr" onclick="viewAs(${i})">View as agency</button> `:"")+(S.role==="T"?`<button class="b" onclick="TEN[${i}].st=TEN[${i}].st==='Active'?'Suspended':'Active';aud('Toggled ${t.n}');draw()">${t.st==="Active"?"Suspend":"Activate"}</button>`:"")]))}<p class="mu">Prices are placeholders: Starter ₹25, Professional ₹40, Enterprise ₹60 per employee a month.</p></div>`;
+V.p_req=()=>`<h2>Signup requests</h2><p class="mu">New agencies waiting for Tech2Globe to provision a workspace.</p><div class="card">${S.sig.length?tb(["Agency","Plan","Employees","City","Decision"],S.sig.map((s,i)=>[...s,S.role==="T"?`<button class="b pr" onclick="appr(${i},1)">Approve and provision</button> <button class="b" onclick="appr(${i},0)">Reject</button>`:'<span class="mu">Super admin decides</span>'])):'<p class="mu">No pending requests.</p>'}</div>`;
+V.p_plans=()=>`<h2>Plans & modules</h2><p class="mu">What each plan unlocks for an agency. Add-ons are sold separately.</p><div class="card">${tb(["Module","Starter","Professional","Enterprise"],MOD.filter(m=>m.ctx).map(m=>[m.nm+(m.addon?" (add-on)":""),...[0,1,2].map(k=>m.addon?'<span class="mu">add-on</span>':(m.min<=k?'<span class="ok">✓</span>':'<span class="mu">–</span>'))]))}</div>`;
+V.p_bill=()=>`<h2>Invoices & payments</h2><p class="mu">November invoices, received through UPI or card.</p><div class="card">${tb(["Invoice","Agency","Amount","Status",""],TEN.map((t,i)=>{const paid=i===0||S.paid[t.n];return["INV-2611-00"+(i+1),t.n,inr(t.e*PR[t.p]),`<span class="chip ${paid?"s-P":"s-HD"}">${paid?"Paid":"Due"}</span>`,paid?"":pb("Mark paid",`S.paid['${t.n}']=1;aud('Marked ${t.n} invoice paid');draw()`,"TB".includes(S.role))]}))}</div>`;
+V.p_sup=()=>`<h2>Support tickets</h2><p class="mu">Raised by Agency admins from Setup › Help.</p><div class="card">${tb(["Ticket","Agency","Issue","Status",""],S.tk.map((t,i)=>[...t.slice(0,3),`<span class="chip ${t[3]==="Open"?"s-HD":"s-P"}">${t[3]}</span>`,t[3]==="Open"?`<button class="b" onclick="S.tk[${i}][3]='Resolved';aud('Resolved ${t[0]}');draw()">Resolve</button>`:""]))}</div>`;
+V.p_team=()=>`<h2>Tech2Globe users</h2><div class="card">${tb(["Person","Role"],S.pt.map((u,i)=>[u[0],`<select onchange="S.pt[${i}][1]=this.value;aud('Changed role of ${u[0]}');draw()">${["T","X","B"].map(c=>`<option value="${c}" ${c===u[1]?"selected":""}>${RN[c]}</option>`).join("")}</select>`]))}</div>`;
+V.p_audit=()=>`<h2>Audit log</h2><p class="mu">Every provisioning, plan change, payment and view-as is recorded.</p><div class="card">${S.aud.length?tb(["Time","Actor","Action"],S.aud):'<p class="mu">Nothing yet. Approve a signup or use View as agency.</p>'}</div>`;
+V.help=()=>`<h2>Help</h2><p class="mu">Raise a ticket to Tech2Globe support.</p><div class="card"><input id="tk" placeholder="What do you need?" style="width:70%"> <button class="b pr" onclick="const v=$('tk').value.trim();if(v){S.tk.push(['#'+(100+S.tk.length+1),TEN[S.t].n,v,'Open']);toast('Ticket sent to Tech2Globe support');$('tk').value=''}">Send ticket</button></div>`;
+["p_home","Overview","p_ag","Agencies","p_req","Signup requests","p_plans","Plans & modules","p_bill","Invoices & payments","p_sup","Support tickets","p_team","Tech2Globe users","p_audit","Audit log","help","Help"].forEach((x,i,a)=>{if(i%2===0)MOD.push({id:x,nm:a[i+1],min:0,core:1})});
+hdr=()=>`<div class="top"><span class="chip" style="--c:var(--ac)">${TEN[S.t].n}</span><span class="chip" style="--c:var(--ac)">${PL[TEN[S.t].p]} plan</span><span class="mu">${TEN[S.t].e} employees · Asia/Kolkata</span><span class="sp"></span><button class="b" onclick="theme()">Theme</button><button class="b" onclick="out()">Log out</button></div>`;
+
+document.head.insertAdjacentHTML("beforeend",`<style>#sb{top:var(--nh,56px)!important;height:calc(100vh - var(--nh,56px))!important}.imp{background:#e0592a;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center}.imp .b{background:#fff;color:#141c3f}.tb2 .rl{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px}</style>`);
+function rolebar(){const n=$("nav");if(!n)return;const r=RD[S.role],ini=r.who.split(" ").map(w=>w[0]).join("").slice(0,2),m=MOD.find(x=>x.id===S.v),ttl=S.sk?S.sk.split("/").pop():(m?m.nm:""),on=S.ci!=null;
+const P=isP(),sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+n.innerHTML=`<div class="tb2"><button class="ib" aria-label="Toggle sidebar" onclick="S.sbOff=!S.sbOff;draw()">${sv("menu")}</button><b class="lg2" onclick="nv2('dashboard')">Workroom</b><a class="pt" href="#${S.v}">${ttl}</a>${P?"":`<button class="ci ${on?"on":""}" id="ci" onclick="tci()">${on?"Check out · "+cit():"Check in"}</button>`}<span style="flex:1"></span>
+${P?"":`<div class="dw"><button class="lk2" onclick="dd2('snap')">${sv("dl")} Snapshot agent ▾</button>${S.d2==="snap"?`<div class="dp"><button onclick="toast('Downloading 64-bit agent');S.d2=null;rolebar()">Download 64-bit</button><button onclick="toast('Downloading 32-bit agent');S.d2=null;rolebar()">Download 32-bit</button></div>`:""}</div>`}
+<span class="rl">${RN[S.role]}${P?"":" · "+TEN[S.t].n}</span>
+${P?"":`<button class="ib" title="My attendance" onclick="nv2('attendance')">${sv("clock")}</button>`}
+<div class="dw"><button class="ib" aria-label="Notifications" onclick="dd2('bell')">${sv("bell")}<i class="bg">${NT[S.role].length}</i></button>${S.d2==="bell"?`<div class="dp" style="min-width:290px"><div class="hd"><b>Notifications</b></div>${NT[S.role].map(t=>`<div class="nt">${t}</div>`).join("")}</div>`:""}</div>
+<div class="dw"><button class="avb" aria-label="Account" onclick="dd2('user')">${ini}</button>${S.d2==="user"?`<div class="dp"><div class="hd"><b>${r.who}</b><br><span class="mu">${RN[S.role]} · ${r.sub}</span></div><button onclick="tci()">${on?"Check out":"Check in"}</button><button onclick="nv2('profile')">My Profile</button><button onclick="nv2('suggest')">Suggestion Box</button><button onclick="S.d2=null;out()">Logout</button></div>`:""}</div></div>${S.imp?`<div class="imp">Viewing <b>${TEN[S.t].n}</b> as ${RN[S.base]}. Every action is logged.<button class="b" onclick="exitImp()">Exit to console</button></div>`:""}`;document.documentElement.style.setProperty("--nh",S.imp?"94px":"56px")}
 const nav0=nav;nav=function(){nav0();sb()};
 show("landing");
 </script>
